@@ -1391,23 +1391,30 @@ const PLAN = (function () {
         ["Arms long, no rolling.", "Straight up, hold 1 s.", "Lower slowly."], "Barbell shrug.", { group: "Shoulders + arms" })
     ] };
 
-  /* ---- Zone 2 run-walks ---- */
-  const rw = (id, km, knee) => ({ cat: "run", hero: "runhero",
-    lines: ["Run-walk", km + " km Zone 2"], kind: ["Rehab,", "then run"], short: "Run-walk " + km + " km Z2" + (knee ? " (knee check)" : ""),
-    sub: "Knee rehab and mobility, then " + km + " km run-walk in Zone 2 (heart rate 118–137)." + (knee ? " The knee check run." : ""),
-    line: "Run only if stairs are pain-free, no swelling and a single-leg mini squat feels fine. Otherwise walk 30 min.",
-    blocks: [Object.assign({}, REHAB), Object.assign({}, MOB)],
-    run: { id, kick: "Zone 2 run-walk", name: "Run-walk", vk: "z2", card: km + " km Z2",
-      what: km + " kilometres of running and walking, steered by heart rate: run easy, walk when it reaches 137, run again once it drops under 125. The walking is the plan, not a failure.",
-      feel: "Full sentences the whole way. Knee pain above 3/10: stop and walk home.",
-      tip: "Walk 30 min instead if any knee check fails, Training Readiness is under 40, or you slept under 6 h. Heavy and on a cut, Zone 2 means slow.",
-      steps: [{ t: "Zone 2 run-walk", d: km + " km, heart rate 118–137", pk: "z2" }, { t: "Cool-down", d: "5 min walk" }],
-      desc: "Zone 2 run-walk after the rehab and mobility blocks: " + km + " km at heart rate 118–137, then a 5-minute walk.",
-      links: [["Zone 2 explained", "zone 2 running explained heart rate", "zone2"], ["Run-walk method", "run walk method beginners heart rate", "zone2"]],
-      phases: [
-        { n: "Run-walk, " + km + " km", km, rpe: "HR 118–137", pk: "z2", note: "Run easy. Walk when the heart rate reaches 137, run again under 125. Knee pain above 3/10: stop and walk." },
-        { n: "Cool-down walk", d: 300, rpe: "Walk", pk: null, note: "Walk it out." }
-      ] } });
+  /* ---- Zone 2 run-walks: timed run/walk intervals so the guided run calls every switch ---- */
+  const rw = (id, km, reps, knee) => {
+    const phases = [{ n: "Warm-up walk", d: 180, rpe: "Brisk walk", pk: null, note: "Brisk walk to start. Shoulders loose, get the heart rate up gently." }];
+    for (let r = 1; r <= reps; r++) {
+      phases.push({ n: "Run " + r + " of " + reps, d: 120, rpe: "Zone 2, HR under 137", pk: "z2",
+        note: "Easy run, full sentences. If your heart rate passes 137 before the two minutes are up, walk early." });
+      phases.push({ n: "Walk " + r + " of " + reps, d: 60, rpe: "Walk", pk: null,
+        note: r < reps ? "Walk and breathe it down. Knee pain above 3/10: stop and walk home." : "Last walk. Nearly done." });
+    }
+    phases.push({ n: "Cool-down walk", d: 300, rpe: "Walk", pk: null, note: "Walk it out." });
+    return { cat: "run", hero: "runhero",
+      lines: ["Run-walk", km + " km Zone 2"], kind: ["Rehab,", "then run"], short: "Run-walk " + km + " km Z2" + (knee ? " (knee check)" : ""),
+      sub: "Knee rehab and mobility, then about " + km + " km of run-walk in Zone 2 (heart rate 118–137)." + (knee ? " The knee check run." : ""),
+      line: "Run only if stairs are pain-free, no swelling and a single-leg mini squat feels fine. Otherwise walk 30 min.",
+      blocks: [Object.assign({}, REHAB), Object.assign({}, MOB)],
+      run: { id, kick: "Zone 2 run-walk", name: "Run-walk", vk: "z2", card: km + " km Z2",
+        what: "About " + km + " km of running and walking: " + reps + " rounds of 2 minutes easy running and 1 minute walking. The guided run calls every switch. If your heart rate passes 137 during a run, walk early. The walking is the plan, not a failure.",
+        feel: "Full sentences the whole way. Knee pain above 3/10: stop and walk home.",
+        tip: "Walk 30 min instead if any knee check fails, Training Readiness is under 40, or you slept under 6 h. Heavy and on a cut, Zone 2 means slow.",
+        steps: [{ t: "Warm-up walk", d: "3 min brisk walk" }, { t: "Run-walk", d: reps + " × (2 min run + 1 min walk), about " + km + " km, heart rate 118–137", pk: "z2" }, { t: "Cool-down", d: "5 min walk" }],
+        desc: "Zone 2 run-walk after the rehab and mobility blocks: " + reps + " × 2 min run / 1 min walk, about " + km + " km, then a 5-minute walk.",
+        links: [["Zone 2 explained", "zone 2 running explained heart rate", "zone2"], ["Run-walk method", "run walk method beginners heart rate", "zone2"]],
+        phases } };
+  };
 
   /* ---- Friday recovery ---- */
   const REC = { cat: "rest", rec: { rule: "Recovery day: rehab, mobility and an easy 35-minute walk. No running, no lifting." },
@@ -1419,9 +1426,9 @@ const PLAN = (function () {
   return {
     from: "2026-12-06",
     days: {
-      "2026-12-06": DAY1, "2026-12-07": rw("rw3k", 3, true), "2026-12-08": DAY3, "2026-12-09": rw("rw4k", 4),
+      "2026-12-06": DAY1, "2026-12-07": rw("rw3k", 3, 7, true), "2026-12-08": DAY3, "2026-12-09": rw("rw4k", 4, 10),
       "2026-12-10": CBL, "2026-12-11": REC, "2026-12-12": SA,
-      "2026-12-13": DAY1, "2026-12-14": rw("rw4k", 4), "2026-12-15": DAY3, "2026-12-16": rw("rw5k", 5),
+      "2026-12-13": DAY1, "2026-12-14": rw("rw4k", 4, 10), "2026-12-15": DAY3, "2026-12-16": rw("rw5k", 5, 13),
       "2026-12-17": CBL, "2026-12-18": REC, "2026-12-19": SA
     }
   };
@@ -2051,7 +2058,7 @@ const PLAN = (function () {
   const runov = $("#runov"), rvPrg = $("#rvPrg"), rvTime = $("#rvTime"), rvPhase = $("#rvPhase"), rvRpe = $("#rvRpe"), rvNote = $("#rvNote"), rvMain = $("#rvMain"), rvTl = $("#rvTl"), rvHr = $("#rvHr"), rvTitle = $("#rvTitle");
   rvPrg.setAttribute("stroke-dasharray", CIRC);
   let RT = S.get("hw3:rt", null);
-  if (RT && (typeof RT.day !== "number" || !D(RT.day) || !D(RT.day).run || Date.now() - (RT.at || 0) > 36e5 * 6)) RT = null;
+  if (RT && (typeof RT.day !== "number" || !D(RT.day) || !D(RT.day).run || RT.rid !== D(RT.day).run.id || RT.n > D(RT.day).run.phases.length || Date.now() - (RT.at || 0) > 36e5 * 6)) RT = null;
   const saveRT = () => { if (RT) RT.at = Date.now(); S.set("hw3:rt", RT); };
   let rvDay = null, RTsaid = {};
   function rtView(day) {
@@ -2146,7 +2153,7 @@ const PLAN = (function () {
     const v = rtView(); if (v.fin) return;
     unlockAudio(); primeVoice();
     const prev = v.rt, left = prev && prev.left != null ? prev.left : v.dur;
-    RT = { day: rvDay, n: v.n, running: true, endAt: v.dur ? Date.now() + left * 1000 : null, left: null, startAt: prev && prev.startAt && !v.dur ? prev.startAt : Date.now() };
+    RT = { day: rvDay, rid: D(rvDay).run.id, n: v.n, running: true, endAt: v.dur ? Date.now() + left * 1000 : null, left: null, startAt: prev && prev.startAt && !v.dur ? prev.startAt : Date.now() };
     RTsaid = {}; saveRT(); wake();
     if (!(prev && prev.left != null)) announcePhase(v.p); else say("Resume.");
     paintRun();
@@ -2159,7 +2166,7 @@ const PLAN = (function () {
   }
   function advance(manual) {
     const d = D(RT ? RT.day : rvDay), ph = d.run.phases;
-    if (!RT) RT = { day: rvDay, n: 0, running: false, endAt: null, left: null, startAt: null };
+    if (!RT) RT = { day: rvDay, rid: D(rvDay).run.id, n: 0, running: false, endAt: null, left: null, startAt: null };
     RT.n = Math.min(ph.length, RT.n + 1); RTsaid = {};
     if (RT.n >= ph.length) {
       RT.running = false; RT.left = null; saveRT();
