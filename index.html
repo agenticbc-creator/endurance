@@ -1288,7 +1288,7 @@ const RACE = (function () {
   wedPhases.push({ n: "Cool-down walk", d: 300, rpe: "Walk", pk: null, note: "Walk 5 minutes, then the foam roller." });
 
   return {
-    name: "5K race", dist: "5K", date: "2026-12-12", from: "2026-12-08", start: "07:00", goal: "≈ 40 min",
+    name: "NBK Run 5K", dist: "5K", date: "2026-12-12", from: "2026-12-08", start: "07:00", place: "Kuwait Towers", goal: "≈ 40 min",
     after: "Upper only, then easy", afterNote: "Sunday: C5 Day 1, upper only, plus a 20 min walk. Monday: run-walk 4 km only if the knee is quiet.", bfNote: "breakfast 2.5 h before",
     overview: {
       rule: "Two short runs and a shake-out, light upper gym, no legs. Eat at maintenance from Friday.",
@@ -1344,7 +1344,7 @@ const RACE = (function () {
             .concat([1, 2, 3, 4].reduce((a, k) => a.concat(k < 4 ? [stride(k, 4), walkBack()] : [stride(k, 4)]), []))
             .concat([{ n: "Cool-down walk", d: 300, rpe: "Walk", pk: null, note: "Walk it out, then the roller and the go / no-go check." }]) },
         race: { tag: "D-1", food: "Maintenance, low fibre", foodS: "Low fibre", foodNote: "Maintenance calories, carbs up a little: rice, potatoes, white bread, oats, bananas, dates. White over brown, no big salads, legumes, spicy or fried food. Dinner by 18:30, familiar.", water: "3 L + electrolytes", bed: BED, recovery: "Light roll and stretch after the jog; feet up in the evening",
-          todo: [tick("run", "Shake-out: 2 km + 4 strides", "Or a 20 min walk"), tick("gonogo", "Go / no-go knee check", "Stairs, swelling, 1-leg mini squat, tightness easing"), tick("kit", "Kit out, bib pinned, Garmin 100 %", "Race shoes you have run in, nothing new"), tick("food", "Maintenance, low fibre, dinner by 18:30", "Nothing new"), tick("water", "3 L water + electrolytes", "Urine pale by the evening"), sleepT(BED, "Sleeping badly tonight is normal and costs nothing")] } },
+          todo: [tick("run", "Shake-out: 2 km + 4 strides", "Or a 20 min walk"), tick("gonogo", "Go / no-go knee check", "Stairs, swelling, 1-leg mini squat, tightness easing"), tick("kit", "Bib collected, kit out, Garmin 100 %", "Not collected yet? Check the NBK Run email for the time and place. Race shoes you have run in, nothing new"), tick("food", "Maintenance, low fibre, dinner by 18:30", "Nothing new"), tick("water", "3 L water + electrolytes", "Urine pale by the evening"), sleepT(BED, "Sleeping badly tonight is normal and costs nothing")] } },
 
       "2026-12-12": { cat: "power", lines: ["Race", "day"], kind: ["5K", "race"], short: "Race day 5K",
         sub: "The 5K. Settle for one, hold for three, lift only if the knee is quiet. Strong finish, no sprint, knee quiet tomorrow.",
@@ -1357,12 +1357,12 @@ const RACE = (function () {
           ].concat(pick("rehab", ["slgb", "monster"]).map(it => Object.assign({}, it, { rx: "10 each" }))).concat([
             { id: "wu-strides", name: "Strides", rx: "2 × 20 s", how: "Build 5 s, fast and relaxed 10 s, ease off 5 s. Walk back. Then to the corral.", q: "how to do running strides" }
           ]) }, Object.assign({}, AFTER, { kick: "After the walk, before you leave", intro: "After the ten-minute walk, roll and stretch quads and hamstrings before you sit in the car. Eat within the hour. Ice the knee ten minutes this evening." })],
-        run: { id: "race5k", kick: "Race day", name: "5K race", vk: "z2", card: "5 km",
+        run: { id: "race5k", kick: "Race day · NBK Run", name: "NBK Run 5K", vk: "z2", card: "5 km",
           what: "Kilometre 1 settle at 8:10–8:20, slower than feels right. Kilometres 2 to 4 hold 7:55–8:05, short sentences, water at the station. Kilometre 4 to 4.5 lift to 7:45–7:55 only if the knee is quiet. The last 500 m strong and tall, no all-out sprint. About 40 minutes.",
           feel: "Walk breaks are allowed and smart: 30 s at the water station, or whenever the breathing goes ragged.",
           tip: "Knee: shorter, quicker steps, land under the hips, flat middle of the road, no sprint finish. Sharp pain, locking or giving way: stop and walk to the next marshal.",
           steps: [{ t: "Km 1", d: "settle, 8:10–8:20", pk: "ez" }, { t: "Km 2–4", d: "hold 7:55–8:05, short sentences", pk: "race" }, { t: "Km 4–4.5", d: "lift to 7:45–7:55 only if the knee is quiet", pk: "race" }, { t: "Last 500 m", d: "strong and tall, no all-out sprint", pk: "race" }],
-          desc: "The 5K. On the watch: the 5K race event (goal 40:00) and the RACE - 5K plan workout; start the workout on the line. This player gives the cues by estimated time; the watch has the real distance.",
+          desc: "The NBK Run 5K, 07:00 at Kuwait Towers. On the watch: the NBK Run 5K event (goal 40:00) and the RACE - NBK Run 5K workout; start the workout on the line. This player gives the cues by estimated time; the watch has the real distance.",
           links: [["Pacing a 5K", "how to pace a 5k race beginner", "thr"], ["Run-walk method", "run walk method 5k beginners", "zone2"]],
           phases: [
             { n: "Km 1, settle", km: 1, rpe: "RPE 4", pk: "ez", note: "8:10–8:20 per km, slower than feels right. Let them all go." },
@@ -1372,8 +1372,8 @@ const RACE = (function () {
             { n: "Cool-down walk", d: 600, rpe: "Walk", pk: null, note: "Walk 10 minutes. Carbs and protein within the hour. Ice the knee 10 minutes this evening." }
           ] },
         race: { tag: "Race", race: true, food: "Race breakfast, then maintenance", foodS: "Race day", foodNote: "Breakfast 2.5 hours before: 60–80 g carbs, oats or white toast, banana, honey or 3 dates, 400–500 ml water; coffee only if you always run with it. Nothing during a 5K. After: carbs and 40 g protein within the hour.", water: "3 L", bed: BED, recovery: "10 min walk, roll and stretch, eat within the hour; 20 min walk in the afternoon; ice the knee 10 min in the evening",
-          timeline: [["04:30", "Up. Breakfast: oats or white toast, banana, honey or 3 dates, 400–500 ml water."], ["04:50", "Fajr."], ["05:30", "Bathroom, kit on, bib pinned, Garmin charged on the left wrist."], ["05:50", "Leave. Arrive by 06:15, bathroom early, the queues get long."], ["06:30", "Warm-up: walk 5, jog 5, bridges, band walks, 2 strides."], ["06:50", "Into the corral. Garmin on Run or the RACE - 5K workout, GPS locked."], ["07:00", "Start. Km 1 at 8:10–8:20, let everyone go."], ["≈ 07:40", "Finish. Walk 10 min, water, then roll and stretch."], ["08:30", "Carbs and protein within the hour. Rest the day; 20 min walk in the afternoon."]],
-          shift: "The start time is assumed to be 07:00. If yours is different, move every row by the same amount except Fajr.",
+          timeline: [["04:30", "Up. Breakfast: oats or white toast, banana, honey or 3 dates, 400–500 ml water."], ["04:50", "Fajr."], ["05:30", "Bathroom, kit on, bib pinned, Garmin charged on the left wrist."], ["05:50", "Leave for Kuwait Towers. Arrive by 06:15, bathroom early, the queues get long."], ["06:30", "Warm-up: walk 5, jog 5, bridges, band walks, 2 strides."], ["06:50", "Into the start pen. Garmin on the RACE - NBK Run 5K workout, GPS locked."], ["07:00", "Start. Km 1 at 8:10–8:20, let everyone go."], ["≈ 07:40", "Finish. Walk 10 min, water, then roll and stretch."], ["08:30", "Carbs and protein within the hour. Rest the day; 20 min walk in the afternoon."]],
+          shift: "Official start 07:00 at Kuwait Towers (NBK). The 5K route: from the Towers toward Souq Sharq and back, then along Arabian Gulf Street to Kuwait Army Club and back to the Towers. Flat, by the sea. Garmin forecasts about 9 °C at 7: wear an old top you can drop at the start.",
           todo: [tick("bf", "Breakfast 2.5 h before: 60–80 g carbs", "Oats or toast, banana, honey or dates, 400–500 ml water"), tick("pre", "Warm-up at 06:30", "Walk, jog, bridges, band walks, 2 strides"), tick("run", "The 5K", "Settle, hold, lift only if the knee is quiet"), tick("rec", "Recovery: walk, roll, stretch", "Ice the knee 10 min this evening"), tick("food", "Carbs + protein within the hour", "Then maintenance today"), sleepT(BED)] } }
     }
   };
@@ -1736,7 +1736,7 @@ const RACE = (function () {
         '<div class="card kv" style="margin-top:8px"><b>Recovery</b><span>' + esc(r.recovery) + '</span><b>Food</b><span>' + esc(r.food) + SEP + esc(r.water) + '</span><b>In bed</b><span>' + esc(r.bed) + '</span></div></div>';
     });
     const race = RACE.days[RACE.date].race, m = keys.length;
-    html += secHd(m + 1, "Race day", RACE.start + " start, assumed", null) + '<div class="card tline">' + race.timeline.map(x => '<div class="tlr"><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>').join("") + '<p class="muted">' + esc(race.shift) + '</p></div>';
+    html += secHd(m + 1, "Race day", RACE.start + (RACE.place ? " start, " + RACE.place : " start"), null) + '<div class="card tline">' + race.timeline.map(x => '<div class="tlr"><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>').join("") + '<p class="muted">' + esc(race.shift) + '</p></div>';
     html += secHd(m + 2, "Pacing", "min / km", null) + '<div class="card list">' + O.pacing.map(p => '<div class="row nothumb"><span class="tx"><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span></span><span class="rt"><span class="rxn">' + esc(p[0]) + '</span></span></div><div class="sub-rows"><p class="how" style="margin:0">' + esc(p[2]) + '</p></div>').join("") + '</div>' +
       '<div class="card kv" style="margin-top:8px">' + O.race.map(x => '<b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span>').join("") + '</div>';
     html += secHd(m + 3, "Every day", "", null) + '<div class="card kv">' + O.rules.map(x => '<b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span>').join("") + '</div><p class="muted" style="font-size:13px;margin:10px 2px 0">' + esc(O.caveat) + '</p>';
@@ -1751,7 +1751,7 @@ const RACE = (function () {
     let h = secHd(n, "Track today", pr.done + " of " + pr.total, null) + '<div class="card list">' +
       r.todo.map(x => { const on = rTick(i, x.k); return '<button type="button" class="row nothumb" data-act="rtick" data-d="' + i + '" data-k="' + x.k + '" aria-pressed="' + on + '"><span class="tx"><b>' + esc(x.t) + '</b>' + (x.s ? '<span>' + esc(x.s) + '</span>' : "") + '</span><span class="rt">' + ringSm(on ? 1 : 0, 1) + '</span></button>'; }).join("") + '</div>';
     h += secHd(n + 1, "Food, water, sleep", "", null) + '<div class="card kv"><b>Food</b><span>' + esc(r.food) + (r.foodNote ? '<small>' + esc(r.foodNote) + '</small>' : "") + '</span><b>Water</b><span>' + esc(r.water) + '</span><b>In bed</b><span>' + esc(r.bed) + '</span></div>';
-    if (r.timeline) h += secHd(n + 2, "Timeline", RACE.start + " start, assumed", null) + '<div class="card tline">' + r.timeline.map(x => '<div class="tlr"><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>').join("") + '<p class="muted">' + esc(r.shift) + '</p></div>';
+    if (r.timeline) h += secHd(n + 2, "Timeline", RACE.start + (RACE.place ? " start, " + RACE.place : " start"), null) + '<div class="card tline">' + r.timeline.map(x => '<div class="tlr"><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>').join("") + '<p class="muted">' + esc(r.shift) + '</p></div>';
     return h;
   }
   function runSteps(run, P) {
