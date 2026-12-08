@@ -1040,209 +1040,6 @@ const PICT={"copenhagen":"<svg viewBox=\"0 0 480 320\" aria-hidden=\"true\"><def
 const ALT={"incline-db":{"name":"Incline barbell press","how":"Bench at 30\u00b0. Lower the bar to your upper chest, press up.","eq":["Barbell","Incline bench"]},"lat-pd":{"name":"Pull-ups","how":"Hang from the bar, pull your chest up to it, lower fully.","eq":["Pull-up bar"]},"cable-row":{"name":"One-arm dumbbell row","how":"Knee and hand on a bench. Row the dumbbell to your hip.","eq":["Dumbbell","Bench"]},"machine-press":{"name":"Dumbbell bench press","how":"Flat bench. Lower the dumbbells to chest level, press up.","eq":["Dumbbells","Flat bench"]},"cable-lat":{"name":"Dumbbell lateral raise","how":"Raise both arms to shoulder height, lower slowly.","eq":["Dumbbells"]},"rear-delt":{"name":"Cable rear delt fly","how":"Cables at shoulder height, pull the handles out wide.","eq":["Cable machine"]},"ez-curl":{"name":"Dumbbell curl","how":"Elbows pinned. Curl both dumbbells, lower in 2 s.","eq":["Dumbbells"]},"oh-tri":{"name":"Dumbbell overhead extension","how":"One dumbbell behind your head. Press to lockout.","eq":["Dumbbell"]},"back-squat":{"name":"Hack squat","how":"Feet mid-platform. Lower to parallel or below, drive up.","eq":["Hack squat machine"]},"bss":{"name":"Dumbbell reverse lunge","how":"Step back, drop the back knee, drive up. 6 each leg.","eq":["Dumbbells"]},"hip-thrust":{"name":"Barbell glute bridge","how":"Back on the floor, bar on your hips. Drive up and squeeze.","eq":["Barbell","Bar pad"]},"nordic":{"name":"Lying leg curl, slow negatives","how":"Curl fast, then lower over 5 seconds.","eq":["Lying leg curl machine"]},"calf":{"name":"Smith machine calf raise","how":"Toes on a block. Full stretch, then high on the big toe.","eq":["Smith machine","Block"]},"bench":{"name":"Dumbbell bench press","how":"Flat bench. Lower to chest level, press up. Heavy.","eq":["Dumbbells","Flat bench"]},"w-pullup":{"name":"Wide-grip lat pulldown","how":"Heavy. Pull the bar to your upper chest, elbows down.","eq":["Cable machine","Wide bar"]},"ohp":{"name":"Seated dumbbell press","how":"Seated. Press both dumbbells overhead, lower to ear height.","eq":["Dumbbells","Bench"]},"cs-row":{"name":"T-bar row","how":"Hinge over the bar. Row to your chest, squeeze.","eq":["T-bar row"]},"w-dip":{"name":"Close-grip bench press","how":"Hands shoulder-width. Lower to your lower chest, press up.","eq":["Barbell","Bench"]},"sl-rdl":{"name":"Stiff-legged dumbbell deadlift","how":"Two legs. Hinge at the hip, dumbbells down your shins.","eq":["Dumbbells"]},"leg-curl":{"name":"Lying leg curl","how":"Face down. Curl the pad up, release in 3 s.","eq":["Lying leg curl machine"]},"copenhagen":{"name":"Adductor machine","how":"Squeeze your knees together slowly, hold 1 s, release.","eq":["Adductor machine"]},"cable-fly":{"name":"Dumbbell fly","how":"Flat bench, dumbbells over your chest. Open wide, bring them together in a hug.","eq":["Dumbbells","Flat bench"]},"incline-curl":{"name":"Preacher curl","how":"Arms on the pad. Curl up, lower in 2 s to almost straight.","eq":["Preacher bench","EZ bar"]},"hammer":{"name":"Rope hammer curl","how":"Rope on the low cable, palms in. Curl, lower slowly.","eq":["Cable machine","Rope"]},"sa-pd":{"name":"Dumbbell pullover","how":"Lie across a bench, one dumbbell. Lower it behind your head, pull it back over your chest.","eq":["Dumbbell","Bench"]},"pushdown":{"name":"V-bar pushdown","how":"V-bar at chest height. Push down to lockout, elbows pinned.","eq":["Cable machine","V-bar"]},"goblet":{"name":"Leg press, feet high","how":"Feet high on the platform. Lower to 90\u00b0, press through the heels. Don't lock the knees.","eq":["Leg press machine"]},"rdl":{"name":"Stiff-legged dumbbell deadlift","how":"Dumbbells down the thighs, soft knees, hinge until the hamstrings stretch.","eq":["Dumbbells"]},"rev-lunge":{"name":"Bodyweight walking lunge","how":"Step forward, back knee low, drive through the front foot. Short steps.","eq":["Bodyweight"]}};
 </script>
 <script>
-/* ===== Race week: Gulf Bank 642 Marathon, 10K, Saturday 28 November 2026 =====
-   Dated overlay on the normal week. Each entry has the same shape as a DAYS entry
-   (cat, lines, kind, sub, blocks, run) plus `race` (the day's tracking list, food,
-   water, bed time) and, on gym days, `gym` (the coach's session + the leg rule).
-   The app swaps these in for the matching dates and goes back to the normal week after. */
-const RACE = (function () {
-  const base = DAYS.find(d => d.run && d.blocks), easyRun = DAYS.find(d => d.run && d.run.id === "run1") || base;
-  const pick = (bid, ids) => { const b = base.blocks.find(x => x.id === bid); return ids.map(id => b.items.find(it => it.id === id)).filter(Boolean); };
-  /* the short pre-run version: 15 minutes in two blocks */
-  const REHAB = { id: "rehab", title: "Knee rehab", kick: "Short version, race week", mins: 8, cat: "lower",
-    intro: "Eight minutes, the short race-week version. Quad control, glutes, balance and a little bounce. Nothing here should hurt; if the knee is warm, skip the hops.",
-    items: pick("rehab", ["tke", "slgb", "stepdown", "monster", "sidebr", "hops"]) };
-  const MOB = { id: "mob", title: "Mobility", kick: "Hips, quads, calves, ankles", mins: 7, cat: "rest",
-    intro: "Seven minutes to open what running tightens. Hold the stretches and breathe, then wake the legs with the swings.",
-    items: pick("mob", ["quad-st", "hipflex", "calf-st", "fig4", "ankle", "legsw"]) };
-  const RECOV = { id: "mob", title: "Mobility", kick: "Ten minutes, after", mins: 10, cat: "rest",
-    intro: "The daily recovery block: ten minutes after the session. Quads, hip flexors, calves, hamstrings, figure-4, ankles.",
-    items: pick("mob", ["quad-st", "hipflex", "calf-st", "ham-st", "fig4", "ankle"]) };
-  const AFTER = Object.assign({}, RECOV, { id: "recov", title: "Recovery", kick: "Ten minutes, after", after: true,
-    intro: "Ten minutes after every session: quads, hip flexors, calves, hamstrings, figure-4, ankles. Hold the stretches and breathe. Then, any evening the knee feels warm, ice it for ten minutes." });
-  const WALK = { id: "walk", title: "Walk", kick: "Easy, outside if you can", mins: 20, cat: "rest",
-    intro: "Twenty minutes of easy walking keeps the legs loose without adding load. Brisk enough to warm up, easy enough to talk the whole way.",
-    items: [{ id: "walk-easy", name: "Easy walk", rx: "20 min", how: "Flat ground, comfortable shoes. Brisk enough to warm up, easy enough to talk. Nothing on the clock.", q: "recovery walk benefits for runners" }] };
-  const blocks = () => [Object.assign({}, REHAB), Object.assign({}, MOB), Object.assign({}, AFTER)];
-  const recDay = () => [Object.assign({}, WALK, { after: true, kick: "Easy, after the gym or in the evening" }), Object.assign({}, AFTER, { kick: "Ten minutes, after the walk" })];
-  const upper = (re, light) => {
-    const u = DAYS.find(d => d.lifts && re.test(d.lines.join(" ")));
-    const lifts = u.lifts.filter(e => !/leg/i.test(e.group || "")).map(e => light ? Object.assign({}, e, { sets: Math.max(2, e.sets - 1) }) : e);
-    return { lifts, warmup: u.warmup, label: u.lines[1].replace(/,? ?legs [AB]/i, "") };
-  };
-  const gymDay = (tag, re, light, extra) => {
-    const g = upper(re, light);
-    return Object.assign({ cat: "upper", lines: [light ? "Upper light" : "Upper", g.label], kind: ["Race week", tag], short: (light ? "Upper light: " : "Upper: ") + g.label,
-      lifts: g.lifts, warmup: g.warmup, blocks: recDay(), rule: light ? "At 70 %: one set fewer, nothing to failure, no legs. Then the walk and recovery." : "Upper only, no leg exercise of any kind. Then the walk and recovery." }, extra);
-  };
-  const stride = (k, n) => ({ n: "Stride " + k + " of " + n, d: 20, rpe: "Fast, relaxed", pk: null, note: "Build for 5 s, fast and relaxed for 10 s at about 85%, ease off for 5 s. Tall, quick feet, loose hands." });
-  const walkBack = () => ({ n: "Walk back", d: 50, rpe: "Walk", pk: null, note: "Walk back to where you started. Shake the arms out." });
-  const strides = n => { const a = []; for (let k = 1; k <= n; k++) { a.push(stride(k, n)); if (k < n) a.push(walkBack()); } return a; };
-  const TIP_CUT = "Cut as normal. Put most of today's carbs before and after the run. Walk breaks are fine, the kilometres still count.";
-  const COMMON = { water: "2.5 L", bed: "21:30" };
-  const tick = (k, t, s) => ({ k, t, s });
-  const sleepT = (bed, extra) => tick("bed", "In bed by " + bed, extra || "Last screen 20:45, room cool and dark, no caffeine after 14:00");
-  const recT = () => tick("rec", "Recovery: 10 min mobility", "Ice the knee 10 min any evening it feels warm");
-  const walkT = () => tick("walk", "20 min easy walk", "Keeps the legs loose without adding load");
-  const REC_RUN = "10 min mobility after the run; ice the knee 10 min in the evening if it feels warm";
-  const REC_DAY = "20 min easy walk + 10 min mobility; ice if the knee feels warm";
-  const waterT = l => tick("water", l + " water", "Through the day, not all at once");
-
-  return {
-    name: "Gulf Bank 642 Marathon", dist: "10K", date: "2026-11-28", from: "2026-11-21", start: "06:00", goal: "75–85 min",
-    overview: {
-      rule: "Three runs and a shake-out; upper gym on the other days, no legs. The deficit stops Thursday.",
-      lede: "For a first 10K the job of this week is to arrive fresh, not fitter: nothing you do now can make Saturday faster, and extra running can only make it slower or hurt. So: one dress rehearsal, then every run gets shorter. The other days keep the coach's upper session with every leg exercise out, then a walk, ten minutes of mobility and an early night.",
-      pacing: [["8:15–8:30", "Km 1–3, easy", "Slower than feels right. Everyone around you will go out too fast; let them."], ["7:45–8:00", "Km 4–8, steady", "Short sentences. Water at every station, 2–3 sips; walk the station if that is easier."], ["Free", "Km 9–10", "Whatever is there. Tall, quick feet, arms driving. The last 400 m is the only place to be brave."]],
-      race: [["Run-walk", "Decided before the start, not during: 9 min run / 1 min walk from km 1, walking briskly, same pace targets while running."], ["Knee", "Shorter, quicker steps, land under the hips, stay off the cambered road edge, no sprint finish if there is any twinge. Sharp pain, locking or a change in how the knee tracks: walk to the next marshal."], ["Kit", "The shoes and socks you trained in, shorts tested on the 7 km, anti-chafe, cap, 2 dates or 1 gel in a pocket, phone in a pocket for the GPS."], ["After", "Walk 10 min, mobility, eat within the hour with 40 g protein in the first meal, ice the knee 10 min in the evening. No running Sunday and Monday; 3 km easy on Tuesday 1 December."]],
-      rules: [["Evenings", "Last screen at 20:45, room cool and dark, no caffeine after 14:00, dinner finished two hours before bed."], ["Recovery", "10 min mobility after every session, a walk on the days without a run. Ice the knee 10 min any evening it feels warm."], ["Avoid", "Sauna or steam, new supplements, painkillers before running, large late dinners, anything new after Wednesday."], ["Knee", "Warm or swollen the morning after a run: walk the next run, ice twice a day. Two mornings in a row: no running until Friday's shake-out, and race run-walk 8/2. Sharp pain, catching or locking: stop that session; twice this week and the race is a walk-run or a scratch."], ["Scale", "Up 1–2 kg on Friday is glycogen and water, not fat. Do not cut food to fix it."]],
-      caveat: "A coach's judgement for a heavy runner finishing an ACL and meniscus rehab, not medical advice. If your physio or surgeon said anything different about distance, surfaces or painkillers, their word wins."
-    },
-    days: {
-      "2026-11-19": { cat: "run", lines: ["Intervals", "light"], kind: ["Race week", "D-9"], short: "Light intervals",
-        sub: "Short rehab, then 1 km easy, 3 × 600 m comfortably hard with 400 m jogs, 1 km easy. About 4.5 km.",
-        line: "Nine days out. The last touch of speed; nothing new from here.",
-        blocks: blocks(),
-        run: { id: "rw1", kick: "Race week · D-9", name: "Light intervals", vk: "vo2", card: "≈ 4.5 km",
-          what: "A kilometre easy, three 600-metre efforts at comfortably hard with a 400-metre jog between, a kilometre easy. The efforts are the only fast running left before the race.",
-          feel: "Comfortably hard on the 600s: short sentences, not gasping. Same pace on all three. The jogs are real recoveries.",
-          tip: TIP_CUT,
-          steps: [{ t: "Warm-up", d: "1 km easy", pk: "easy" }, { t: "Intervals", s: "3 × 600 m", d: "3 × 600 m comfortably hard, 400 m jog between", pk: "thr" }, { t: "Cool-down", d: "1 km easy", pk: "easy" }],
-          desc: "Light intervals after the short rehab and mobility blocks: 1 km easy, 3 × 600 m comfortably hard with 400 m jogs, 1 km easy.",
-          links: [["Comfortably hard explained", "threshold running pace explained beginners", "thr"], ["Interval form", "running form drills intervals", "strides"]],
-          phases: [
-            { n: "Easy, 1 km", km: 1, rpe: "RPE 3", pk: "easy", note: "Let the body warm up. Full sentences." },
-            { n: "600 m hard, 1 of 3", km: 0.6, rpe: "RPE 6–7", pk: "thr", hard: true, note: "Comfortably hard. Short sentences only. Same pace on all three." },
-            { n: "Jog, 400 m", km: 0.4, rpe: "Recover", pk: "jog", note: "Breathe it down. The rep is done, this part is rest." },
-            { n: "600 m hard, 2 of 3", km: 0.6, rpe: "RPE 6–7", pk: "thr", hard: true, note: "Tall, quick feet. Hold the form, not the breath." },
-            { n: "Jog, 400 m", km: 0.4, rpe: "Recover", pk: "jog", note: "Shake out the arms. One more." },
-            { n: "600 m hard, 3 of 3", km: 0.6, rpe: "RPE 6–7", pk: "thr", hard: true, note: "Last one, smoothest one. Relax the face." },
-            { n: "Cool-down, 1 km", km: 1, rpe: "RPE 2–3", pk: "easy", note: "Easy jog or walk. Bring it home." }
-          ] },
-        race: { tag: "D-9", food: "Cut", foodS: "Cut", foodNote: "Normal cut; no new fasting experiments this week. Most of today's carbs before and after the run.", water: COMMON.water, bed: COMMON.bed, recovery: REC_RUN,
-          todo: [tick("pre", "Rehab + mobility before", "The short 15-minute version"), tick("run", "Light intervals run", "≈ 4.5 km"), recT(), tick("food", "Cut as normal", "Carbs around the run"), waterT("2.5 L"), sleepT("21:30")] } },
-
-      "2026-11-20": gymDay("D-8", /shoulders/i, false, {
-        sub: "The coach's upper session with every leg exercise out, then twenty minutes of easy walking and ten minutes of mobility.",
-        line: "No leg training at all from here until after the race. The upper gym keeps your routine and does not touch the race.",
-        race: { tag: "D-8", food: "Cut", foodS: "Cut", foodNote: "Normal cut.", water: COMMON.water, bed: COMMON.bed, recovery: REC_DAY,
-          todo: [tick("gym", "Upper session, no legs", "Ticks itself when the sets are done"), walkT(), recT(), tick("food", "Cut as normal", ""), waterT("2.5 L"), sleepT("21:30", "Add a 20-minute nap after Dhuhr if you can")] } }),
-
-      "2026-11-21": { cat: "run", lines: ["Dress", "rehearsal"], kind: ["Race week", "D-7"], short: "Dress rehearsal 7 km",
-        sub: "Short rehab, then 1 km easy, 5 km at race effort, 1 km easy. Your longest run ever.",
-        line: "The one dress rehearsal. Note the pace on the 5 km: it sets Saturday's plan. Then every run gets shorter.",
-        blocks: blocks(),
-        run: { id: "rw2", kick: "Race week · D-7", name: "Dress rehearsal", vk: "z2", card: "7 km",
-          what: "One kilometre easy, five kilometres at race effort, one kilometre easy. Race effort means talking in short sentences, not gasping. Run-walk is allowed from the start if you prefer: 9 minutes run, 1 minute walk, same pace while running.",
-          feel: "The 5 km should feel like something you could hold for twice as long. If you are gasping by km 3 of it, slow down; that is the lesson, not a failure.",
-          tip: "Wear the race shoes, socks and shorts. Decide run-walk or not before you start, not during. Ice the knee 10 minutes tonight if it feels warm.",
-          steps: [{ t: "Warm-up", d: "1 km easy", pk: "easy" }, { t: "Race effort", s: "5 km race effort", d: "5 km at race effort, short sentences", pk: "race" }, { t: "Cool-down", d: "1 km easy", pk: "easy" }],
-          desc: "The dress rehearsal after the short rehab and mobility blocks: 1 km easy, 5 km at race effort, 1 km easy. Seven kilometres, the longest run so far.",
-          links: [["Race effort explained", "10k race pace effort how it should feel", "thr"], ["Run-walk method", "run walk method 10k beginners jeff galloway", "zone2"]],
-          phases: [
-            { n: "Easy, 1 km", km: 1, rpe: "RPE 3", pk: "easy", note: "Let the body warm up. Slower than feels right." },
-            { n: "Race effort, 5 km", km: 5, rpe: "RPE 5–6", pk: "race", note: "Short sentences, not gasping. Note the pace on the watch; it sets Saturday. Run-walk 9/1 if you chose it." },
-            { n: "Cool-down, 1 km", km: 1, rpe: "RPE 2–3", pk: "easy", note: "Easy jog or walk. The distance is done." }
-          ] },
-        race: { tag: "D-7", food: "Cut", foodS: "Cut", foodNote: "Normal cut. Carbs before and after the run.", water: COMMON.water, bed: COMMON.bed, recovery: "10 min mobility after the run; ice the knee 10 min tonight, warm or not; feet up in the evening",
-          todo: [tick("pre", "Rehab + mobility before", "The short 15-minute version"), tick("run", "Dress rehearsal 7 km", "Note the 5 km pace"), recT(), tick("ice", "Ice the knee 10 min tonight", "Your longest run: ice it whether or not it feels warm"), tick("food", "Cut as normal", "Carbs before and after"), waterT("2.5 L"), sleepT("21:30")] } },
-
-      "2026-11-22": gymDay("D-6", /chest \+ biceps/i, false, {
-        sub: "Chest and biceps as written, nothing for the legs. Then twenty minutes of easy walking, ten minutes of mobility, and a nap after Dhuhr if you can.",
-        line: "Six days out. The day after your longest run: the upper body trains, the legs settle.",
-        race: { tag: "D-6", food: "Cut", foodS: "Cut", foodNote: "Normal cut.", water: COMMON.water, bed: COMMON.bed, recovery: REC_DAY + "; nap after Dhuhr if you can",
-          todo: [tick("gym", "Chest + biceps, no legs", "Ticks itself when the sets are done"), walkT(), recT(), tick("food", "Cut as normal", ""), waterT("2.5 L"), sleepT("21:30", "Nap after Dhuhr if you can")] } }),
-
-      "2026-11-23": { cat: "run", lines: ["Run 1", "easy"], kind: ["Race week", "D-5"], short: "Easy run",
-        sub: "Short rehab, then 4 km easy, four strides, a 5-minute walk.",
-        line: "Five days out. Easy means easy; the strides keep the legs quick.",
-        blocks: blocks(),
-        run: Object.assign({}, easyRun.run, { id: "rw3", kick: "Race week · D-5", tip: TIP_CUT }),
-        race: { tag: "D-5", food: "Cut", foodS: "Cut", foodNote: "Normal cut. Carbs around the run.", water: COMMON.water, bed: COMMON.bed, recovery: REC_RUN,
-          todo: [tick("pre", "Rehab + mobility before", "The short 15-minute version"), tick("run", "Easy 4 km + 4 strides", "Full sentences the whole way"), recT(), tick("food", "Cut as normal", "Carbs around the run"), waterT("2.5 L"), sleepT("21:30")] } },
-
-      "2026-11-24": gymDay("D-4", /lats \+ triceps/i, false, {
-        sub: "Lats and triceps as written, nothing for the legs. Then twenty minutes of easy walking and ten minutes of mobility. The last gym day that counts; nothing new after tomorrow.",
-        line: "Four days out. No deep-tissue massage from today; it leaves the legs heavy for two days.",
-        race: { tag: "D-4", food: "Cut", foodS: "Cut", foodNote: "Normal cut, last full day of it tomorrow.", water: COMMON.water, bed: COMMON.bed, recovery: REC_DAY,
-          todo: [tick("gym", "Lats + triceps, no legs", "Ticks itself when the sets are done"), walkT(), recT(), tick("food", "Cut as normal", ""), waterT("2.5 L"), sleepT("21:30")] } }),
-
-      "2026-11-25": { cat: "run", lines: ["Pace", "rehearsal"], kind: ["Race week", "D-3"], short: "Pace rehearsal 5 km",
-        sub: "Short rehab, then 2 km easy, 2 km at race pace, 1 km easy, three strides. The cut ends tonight.",
-        line: "Three days out. Two kilometres at the pace you will run on Saturday, then the carbs go up.",
-        blocks: blocks(),
-        run: { id: "rw4", kick: "Race week · D-3", name: "Pace rehearsal", vk: "z2", card: "≈ 5 km",
-          what: "Two kilometres easy, two at race pace, one easy, then three strides. Race pace is what the dress rehearsal taught you, around 7:45–8:00 per kilometre.",
-          feel: "The race-pace kilometres should feel controlled, almost too easy. If Saturday's rehearsal left the knee warm, run these two easy instead.",
-          tip: "Last day of the cut: from tomorrow you eat at maintenance. Three litres of water a day from today.",
-          steps: [{ t: "Warm-up", d: "2 km easy", pk: "easy" }, { t: "Race pace", s: "2 km race pace", d: "2 km at race pace, controlled", pk: "race" }, { t: "Cool-down", d: "1 km easy", pk: "easy" }, { t: "Strides", s: "3 × 20 s strides", d: "3 × 20 s: build 5 s, fast and relaxed 10 s, ease off 5 s. Walk back between." }],
-          desc: "Pace rehearsal after the short rehab and mobility blocks: 2 km easy, 2 km at race pace, 1 km easy, three strides.",
-          links: [["Race pace explained", "10k race pace how it should feel", "thr"], ["Strides", "how to do running strides", "strides"]],
-          phases: [
-            { n: "Easy, 2 km", km: 2, rpe: "RPE 3", pk: "easy", note: "Let the body warm up. Full sentences." },
-            { n: "Race pace, 2 km", km: 2, rpe: "RPE 5–6", pk: "race", note: "Controlled, almost too easy. Short sentences. This is Saturday's pace." },
-            { n: "Cool-down, 1 km", km: 1, rpe: "RPE 2–3", pk: "easy", note: "Easy jog. Breathe it down before the strides." }
-          ].concat(strides(3)).concat([{ n: "Cool-down walk", d: 180, rpe: "Walk", pk: null, note: "Walk it out. Water now, three litres today." }]) },
-        race: { tag: "D-3", food: "Cut ends tonight", foodS: "Cut ends", foodNote: "Last day of the deficit. From tomorrow, maintenance with the carbs up.", water: "3 L", bed: "21:00", recovery: REC_RUN,
-          todo: [tick("pre", "Rehab + mobility before", "The short 15-minute version"), tick("run", "Pace rehearsal 5 km", "2 km at race pace"), recT(), tick("food", "Cut, last day", "Maintenance from tomorrow"), waterT("3 L"), sleepT("21:00", "One of the two nights that matter most")] } },
-
-      "2026-11-26": gymDay("D-2", /back \+ chest/i, true, {
-        lines: ["Upper light", "carbs up"], short: "Upper light + carbs up",
-        sub: "Back and chest at 70 %: one set fewer per lift, nothing to failure, no legs. Then twenty minutes of easy walking and ten minutes of mobility. Maintenance calories with the carbs up to 400–450 g. In bed by 21:00.",
-        line: "Two days out. If the legs feel heavy or you are short on sleep, skip the lifts; the walk, the carbs and the sleep are what count today.",
-        race: { tag: "D-2", food: "Maintenance, carbs up", foodS: "Carbs up", foodNote: "About 2,900–3,100 kcal: 400–450 g carbs (rice, potatoes, bread, oats, fruit, dates, honey), 200 g protein, fat moderate. The scale goes up 1–2 kg from glycogen and water; that is the point.", water: "3–3.5 L + electrolytes", bed: "21:00", recovery: REC_DAY,
-          todo: [tick("gym", "Upper light, one set fewer", "Skip it if the legs feel heavy"), walkT(), recT(), tick("food", "Maintenance, 400–450 g carbs", "Rice, potatoes, bread, oats, fruit, dates"), tick("prot", "200 g protein", ""), tick("water", "3–3.5 L water + electrolytes", "A pinch of salt in food or a sachet"), sleepT("21:00", "The most important night of the week")] } }),
-
-      "2026-11-27": { cat: "run", lines: ["Shake-out", "carbs"], kind: ["Race week", "D-1"], short: "Shake-out",
-        sub: "Morning: 2 km easy jog and three strides, or a 20-minute walk if the legs feel heavy. Ten minutes of mobility. Kit laid out, bib pinned, Garmin charged.",
-        line: "The day before. Nothing that makes you tired; everything that makes tomorrow simple.",
-        blocks: [Object.assign({}, AFTER, { kick: "Ten minutes, easy, after the jog", intro: "Ten easy minutes after the jog. Hold the stretches and breathe; nothing deep, nothing new. Feet up this evening." })],
-        run: { id: "rw5", kick: "Race week · D-1", name: "Shake-out", vk: "z2", card: "2 km + strides",
-          what: "Two kilometres of easy jogging and three relaxed strides, in the morning. If the legs feel heavy, a 20-minute walk does the same job.",
-          feel: "Lighter than easy. Nothing on the clock; the legs should feel better at the end than at the start.",
-          tip: "Then: lay out the kit, pin the bib, charge the Garmin to 100 %, dinner by 19:00, low fibre, nothing new. In bed by 20:30–21:00; sleeping badly tonight is normal and costs nothing.",
-          steps: [{ t: "Easy jog", d: "2 km easy, or a 20 min walk", pk: "easy" }, { t: "Strides", s: "3 × 20 s strides", d: "3 × 20 s relaxed strides, walk back between" }, { t: "Mobility", d: "10 min, easy" }],
-          desc: "Shake-out: 2 km easy jog and three strides, or a 20-minute walk. Ten minutes of mobility after.",
-          links: [["Strides", "how to do running strides", "strides"], ["Day before a race", "what to do the day before a 10k race", "zone2"]],
-          phases: [
-            { n: "Easy jog, 2 km", km: 2, rpe: "RPE 2–3", pk: "easy", note: "Lighter than easy. Or walk 20 minutes if the legs feel heavy." }
-          ].concat(strides(3)).concat([{ n: "Cool-down walk", d: 120, rpe: "Walk", pk: null, note: "Walk it out, then the mobility block." }]) },
-        race: { tag: "D-1", food: "Maintenance, low fibre", foodS: "Low fibre", foodNote: "400–450 g carbs, 180 g protein. White rice over brown, peeled fruit, no big salads, no legumes, nothing spicy or fried, nothing new. Dinner by 19:00, light and familiar.", water: "3–3.5 L + electrolytes", bed: "20:30–21:00", recovery: "10 min easy mobility after the jog; feet up in the evening, nothing that makes you tired",
-          todo: [tick("run", "Shake-out: 2 km + 3 strides", "Or a 20 min walk"), tick("rec", "Recovery: 10 min mobility", "Easy, nothing deep"), tick("food", "Maintenance, low fibre, dinner by 19:00", "Nothing new"), tick("water", "3–3.5 L water + electrolytes", "Urine pale by the evening"), tick("kit", "Kit laid out, bib pinned, Garmin charged", "Shoes and socks you trained in; 2 dates or a gel in the pocket"), sleepT("20:30–21:00", "Sleeping badly tonight is normal")] } },
-
-      "2026-11-28": { cat: "power", lines: ["Race", "day"], kind: ["Gulf Bank 642", "10K"], short: "Race day",
-        sub: "The 10K. Easy for three, steady for five, whatever is there for two. Finish strong, knee quiet tomorrow.",
-        line: "Nothing you do today can make you faster. Breakfast, warm-up, start slow, and let everyone go.",
-        blocks: [{ id: "racewu", title: "Race warm-up", kick: "At 05:35, finish 10 min before the start", mins: 15, cat: "lower",
-          intro: "Fifteen minutes, starting at 05:35. Walk, easy jog, two glute exercises to switch the knee on, two strides. Be back at the corral ten minutes before the gun.",
-          items: [
-            { id: "wu-walk", name: "Walk", rx: "5 min", how: "Brisk walk away from the start and back. Shake the arms out, look around, breathe.", pict: null, q: "race day warm up routine 10k" },
-            { id: "wu-jog", name: "Easy jog", rx: "5 min", how: "Lighter than easy. Short quick steps, land under the hips. Nothing on the clock.", q: "easy jog warm up before race" }
-          ].concat(pick("rehab", ["slgb", "monster"]).map(it => Object.assign({}, it, it.id === "slgb" ? { rx: "10 each" } : { rx: "10 each way", how: "If you have the band: band above the knees, quarter squat, step sideways with the knees pushed out. Without it, 10 slow side steps in a quarter squat." }))).concat([
-            { id: "wu-strides", name: "Strides", rx: "2 × 20 s", how: "Build for 5 s, fast and relaxed for 10 s, ease off for 5 s. Walk back between. Then to the corral.", q: "how to do running strides" }
-          ]) }, Object.assign({}, AFTER, { kick: "After the walk, before you leave", intro: "After the ten-minute walk, ten easy minutes of mobility before you sit in the car. Eat within the hour. Ice the knee ten minutes this evening." })],
-        run: { id: "race10k", kick: "Race day", name: "Gulf Bank 642, 10K", vk: "z2", card: "10 km",
-          what: "Kilometres 1 to 3 easy, 8:15–8:30, slower than feels right; everyone around you will go out too fast, let them. Kilometres 4 to 8 steady, 7:45–8:00, breathing in short sentences, water at every station. Kilometres 9 and 10, whatever is there. The last 400 m is the only place to be brave.",
-          feel: "Run-walk option, decided before the start, not during: 9 minutes run, 1 minute walk from km 1, walking briskly, same pace targets while running. For a heavy runner at the end of a knee rehab this is a respectable way to run a first 10K.",
-          tip: "Knee: shorter, quicker steps, land under the hips, stay off the cambered road edge, no sprint finish if there is any twinge. Sharp pain, locking or a change in how the knee tracks: walk to the next marshal. Soreness the same on both legs is just the distance.",
-          steps: [{ t: "Km 1–3", d: "easy, slower than feels right", pk: "ez" }, { t: "Km 4–8", d: "steady, short sentences, water every station", pk: "race" }, { t: "Km 9–10", d: "whatever is there; brave in the last 400 m", pk: "race" }],
-          desc: "The 10K. Start the Garmin Run activity on the line, auto-lap every kilometre. This player gives the pace cues by estimated time; the watch has the real distance.",
-          links: [["Pacing a first 10K", "how to pace your first 10k race", "thr"], ["Run-walk method", "run walk method 10k beginners jeff galloway", "zone2"]],
-          phases: [
-            { n: "Km 1 to 3, easy", km: 3, rpe: "RPE 4", pk: "ez", note: "8:15–8:30 per km, slower than feels right. Let them all go; you will see most of them again." },
-            { n: "Km 4 to 8, steady", km: 5, rpe: "RPE 5–6", pk: "race", note: "7:45–8:00 per km, short sentences. Water at every station, 2–3 sips; walk the station if that is easier." },
-            { n: "Km 9 and 10", km: 2, rpe: "RPE 7–8", pk: "race", hard: true, note: "Whatever is there. Tall, quick feet, arms driving. The last 400 m is the only place to be brave." },
-            { n: "Cool-down walk", d: 600, rpe: "Walk", pk: null, note: "Walk 10 minutes. Carbs and protein within the hour. Ice the knee 10 minutes this evening." }
-          ] },
-        race: { tag: "Race", race: true, food: "Race breakfast, then maintenance", foodNote: "Breakfast 2 hours before the start: 80–100 g carbs, oats or white toast, banana, honey or 3–4 dates, 400–500 ml water; coffee only if you always run with it. Optional 1 gel or 2 dates at 40–45 min. After: carbs and protein within the hour, 40 g protein in the first meal. Back to the cut from Sunday.", water: "400–500 ml with breakfast, then sips", bed: "Early; no running Sunday and Monday", recovery: "Walk 10 min, 10 min mobility, carbs + protein within 1 h, ice the knee 10 min in the evening",
-          timeline: [["03:45", "Up. Breakfast: oats or white toast, banana, honey or 3–4 dates, 400–500 ml water. Nothing you have not eaten before a run."], ["04:30", "Bathroom, kit on, bib pinned, Garmin charged and on the left wrist."], ["04:50", "Fajr."], ["05:00", "Leave. Arrive by 05:20, drop the bag, toilet again."], ["05:35", "Warm-up, the block above. Finish 10 min before the start."], ["05:50", "Corral, towards the back of the 10K field. Two sips of water. Start the Run activity on the line, not the gun."], ["06:00", "Start. Km 1–3 easy."]],
-          shift: "The start time is not published yet; this assumes 06:00. If the 10K starts at 07:00, shift every row one hour later except Fajr.",
-          todo: [tick("bf", "Breakfast 2 h before: 80–100 g carbs", "Oats or toast, banana, honey or dates, 400–500 ml water"), tick("pre", "Warm-up at 05:35", "Walk, jog, bridges, band walks, 2 strides"), tick("run", "The 10K", "Easy, steady, then whatever is there"), tick("rec", "Recovery: walk 10 min + mobility", "Then carbs + protein within 1 h, 40 g protein"), tick("ice", "Ice the knee 10 min this evening", "No running Sunday and Monday; 3 km easy on Tuesday")] } }
-    }
-  };
-})();
-</script>
-<script>
 /* ===== Knee-safe block, 6–19 December 2026 (matches the Garmin Connect calendar, which is the master) =====
    Dated overlay on the normal week, same shape as DAYS entries. Gym days follow the coach's C5 programme
    with the legs cut back for the knee; runs are Zone 2 run-walks; Fridays are recovery days. */
@@ -1424,16 +1221,157 @@ const PLAN = (function () {
     blocks: [Object.assign({}, REHAB, { kick: "ACL + meniscus" }), Object.assign({}, MOB), Object.assign({}, WALK)] };
 
   return {
+    lib: { DAY1, DAY3, CBL, SA, REHAB, MOB, WALK, rw },
     from: "2026-12-06",
     days: {
-      "2026-12-06": DAY1, "2026-12-07": rw("rw3k", 3, 7, true), "2026-12-08": DAY3, "2026-12-09": rw("rw4k", 4, 10),
-      "2026-12-10": CBL, "2026-12-11": REC, "2026-12-12": SA,
+      /* 8–12 December is race week: see RACE below */
+      "2026-12-06": DAY1, "2026-12-07": rw("rw3k", 3, 7, true),
       "2026-12-13": DAY1, "2026-12-14": rw("rw4k", 4, 10), "2026-12-15": DAY3, "2026-12-16": rw("rw5k", 5, 13),
       "2026-12-17": CBL, "2026-12-18": REC, "2026-12-19": SA
     }
   };
 })();
 </script>
+<script>
+/* ===== Race week: 5K on Saturday 12 December 2026 (Garmin Connect calendar is the master) =====
+   Same shape as the Gulf Bank 10K race week: dated days with race checklists, a race-week page and a race-day timeline.
+   Built from the knee-safe block (PLAN.lib): C5 lifts with no legs, Zone 2 run-walks, short rehab. */
+const RACE = (function () {
+  const L = PLAN.lib, base = DAYS.find(d => d.run && d.blocks);
+  const pick = (bid, ids) => { const b = base.blocks.find(x => x.id === bid); return ids.map(id => b.items.find(it => it.id === id)).filter(Boolean); };
+  const REHAB = { id: "rehab", title: "Knee rehab", kick: "Short version, race week", mins: 8, cat: "lower",
+    intro: "Eight minutes, the short race-week version. Quad control, glutes, balance and a little bounce. Nothing here should hurt; if the knee is warm, skip the hops.",
+    items: pick("rehab", ["tke", "slgb", "stepdown", "monster", "sidebr", "hops"]) };
+  const MOB = { id: "mob", title: "Mobility", kick: "Hips, quads, calves, ankles", mins: 7, cat: "rest",
+    intro: "Seven minutes to open what running tightens. Hold the stretches and breathe, then wake the legs with the swings.",
+    items: pick("mob", ["quad-st", "hipflex", "calf-st", "fig4", "ankle", "legsw"]) };
+  const ROLL = [
+    { id: "roll-quad", name: "Foam roll quads", rx: "90 s each leg", how: "Face down, roller under the thighs. Slow passes hip to just above the knee, pause 10 s on tight spots. Never roll over the kneecap.", q: "foam roll quads how to" },
+    { id: "roll-ham", name: "Foam roll hamstrings", rx: "90 s each leg", how: "Sit on the roller, hands behind you. Slow passes from under the glutes to just above the back of the knee. Cross one leg over for more pressure.", q: "foam roll hamstrings how to" }
+  ];
+  const AFTER = { id: "recov", title: "Recovery", kick: "Ten minutes, after", mins: 10, cat: "rest", after: true,
+    intro: "Ten minutes after every session for the tight quads and hamstrings: roll them, then hold the stretches and breathe. Any evening the knee feels warm, ice it for ten minutes.",
+    items: ROLL.concat(pick("mob", ["quad-st", "ham-st", "hipflex", "calf-st"])) };
+  const WALK = { id: "walk", title: "Walk", kick: "Easy, after the gym or in the evening", mins: 20, cat: "rest", after: true,
+    intro: "Twenty minutes of easy walking keeps the legs loose without adding load. Brisk enough to warm up, easy enough to talk the whole way.",
+    items: [{ id: "walk-easy", name: "Easy walk", rx: "20 min", how: "Flat ground, comfortable shoes. Brisk enough to warm up, easy enough to talk. Nothing on the clock.", q: "recovery walk benefits for runners" }] };
+  const recDay = () => [Object.assign({}, WALK), Object.assign({}, AFTER, { kick: "Ten minutes, after the walk" })];
+  const light = lifts => lifts.map(e => Object.assign({}, e, { sets: Math.max(2, e.sets - 1) }));
+
+  const tick = (k, t, s) => ({ k, t, s });
+  const sleepT = (bed, extra) => tick("bed", "In bed by " + bed, extra || "Phone away at 19:00, room cool and dark, no caffeine after 14:00");
+  const recT = () => tick("rec", "Recovery: foam roll + stretch, 10 min", "Quads and hamstrings; ice the knee 10 min if it feels warm");
+  const walkT = () => tick("walk", "20 min easy walk", "Keeps the legs loose without adding load");
+  const waterT = l => tick("water", l + " water", "Through the day, not all at once");
+  const BED = "20:30", REC_RUN = "Foam roll + stretch 10 min after the run; ice the knee 10 min in the evening if it feels warm", REC_DAY = "20 min easy walk + foam roll and stretch 10 min";
+  const stride = (k, n) => ({ n: "Stride " + k + " of " + n, d: 20, rpe: "Fast, relaxed", pk: null, note: "Build 5 s, fast and relaxed 10 s at about 85%, ease off 5 s. Not a sprint. Skip them if the knee twinges." });
+  const walkBack = () => ({ n: "Walk back", d: 50, rpe: "Walk", pk: null, note: "Walk back. Shake the arms out." });
+
+  /* Wednesday: Zone 2 run-walk with three one-minute tastes of race pace */
+  const wedPhases = [{ n: "Warm-up walk", d: 180, rpe: "Brisk walk", pk: null, note: "Brisk walk to start. Get the heart rate up gently." }];
+  for (let r = 1; r <= 5; r++) {
+    wedPhases.push({ n: "Run " + r + " of 5", d: 120, rpe: "Zone 2, HR under 137", pk: "z2", note: "Easy, full sentences. Walk early if the heart rate passes 137." });
+    wedPhases.push({ n: "Walk " + r + " of 5", d: 60, rpe: "Walk", pk: null, note: "Walk and breathe it down." });
+  }
+  for (let r = 1; r <= 3; r++) {
+    wedPhases.push({ n: "Race pace " + r + " of 3", d: 60, rpe: "7:55–8:05 /km", pk: "race", hard: true, note: "Saturday's pace: controlled, short sentences, quick light steps. Not faster." });
+    wedPhases.push({ n: "Walk " + r + " of 3", d: 60, rpe: "Walk", pk: null, note: r < 3 ? "Walk. Shake out the arms." : "Done. Walk it out." });
+  }
+  wedPhases.push({ n: "Cool-down walk", d: 300, rpe: "Walk", pk: null, note: "Walk 5 minutes, then the foam roller." });
+
+  return {
+    name: "5K race", dist: "5K", date: "2026-12-12", from: "2026-12-08", start: "07:00", goal: "≈ 40 min",
+    after: "Upper only, then easy", afterNote: "Sunday: C5 Day 1, upper only, plus a 20 min walk. Monday: run-walk 4 km only if the knee is quiet.", bfNote: "breakfast 2.5 h before",
+    overview: {
+      rule: "Two short runs and a shake-out, light upper gym, no legs. Eat at maintenance from Friday.",
+      lede: "A 5K needs fresh legs, not more fitness. Nothing you do this week can make Saturday faster, but too much can make it slower or wake the knee. So: one taste of race pace on Wednesday, light upper gym, a shake-out on Friday, and every evening the foam roller for the tight quads and hamstrings. Saturday is a controlled race, not an all-out one.",
+      pacing: [["8:10–8:20", "Km 1, settle", "Slower than feels right. Everyone goes out too fast; let them."], ["7:55–8:05", "Km 2–4, hold", "Short sentences. Even effort, shoulders loose. Water: 2–3 sips, walk the station if that is easier."], ["7:45–7:55", "Km 4–4.5, lift", "Only if the knee is quiet. Otherwise hold the same pace."], ["By feel", "Last 500 m", "Tall, quick feet, arms driving. Strong, but no all-out sprint."]],
+      race: [["Walk breaks", "Allowed and smart: 30 s at the water station, or any time the breathing goes ragged. The clock barely notices."], ["Knee", "Short quick steps, land under the hips, run the flat middle of the road. Sharp pain, locking or giving way: stop and walk to the next marshal."], ["Go / no-go", "Friday morning: stairs pain-free, no swelling, single-leg mini squat fine, quads and hamstrings easing. All yes: race. Any no: run-walk it easy, or skip. There will be more races."]],
+      rules: [["Evenings", "Phone away at 19:00, in bed by 20:30, no caffeine after 14:00, dinner done two hours before bed."], ["Tight legs", "Foam roll and stretch quads and hamstrings 10 minutes every evening. No deep-tissue massage this week."], ["Avoid", "Any leg training, new shoes or kit, new food, sauna or steam, painkillers before the race unless your doctor said so."], ["Water", "3 L a day, electrolytes on Friday."]],
+      caveat: "A coach's judgement for a heavy runner 11 months after ACL and meniscus surgery, not medical advice. If your physio or surgeon said anything different, their word wins."
+    },
+    days: {
+      "2026-12-08": Object.assign({}, L.DAY3, { kind: ["Race week", "D-4"], blocks: recDay(),
+        sub: "The coach's Day 3, upper only. Then twenty minutes of easy walking and ten minutes of foam rolling and stretching for the tight quads and hamstrings.",
+        line: "Four days out. Upper body trains, the legs recover.",
+        rule: "Upper only, no leg work. Then the walk and the foam roller.",
+        race: { tag: "D-4", food: "Cut", foodS: "Cut", foodNote: "Normal cut. Most of today's carbs around the gym.", water: "3 L", bed: BED, recovery: REC_DAY,
+          todo: [tick("gym", "C5 Day 3: lats + triceps", "Ticks itself when the sets are done"), walkT(), recT(), tick("food", "Cut as normal", "Carbs around the gym"), waterT("3 L"), sleepT(BED)] } }),
+
+      "2026-12-09": { cat: "run", hero: "runhero", lines: ["Pace", "rehearsal"], kind: ["Race week", "D-3"], short: "Run-walk + race pace",
+        sub: "Short rehab, then 5 rounds of 2 min easy / 1 min walk, three 1-minute tastes of race pace, and a 5-minute walk. About 3 km.",
+        line: "Three days out. One short taste of Saturday's pace, then nothing fast until the race.",
+        blocks: [Object.assign({}, REHAB), Object.assign({}, MOB), Object.assign({}, AFTER)],
+        run: { id: "rw5k-d3", kick: "Race week · D-3", name: "Pace rehearsal", vk: "z2", card: "≈ 3 km",
+          what: "Five rounds of two minutes easy running and one minute walking in Zone 2, then three single minutes at Saturday's pace, 7:55–8:05 per km, with a minute's walk after each. The guided run calls every switch.",
+          feel: "The race-pace minutes should feel controlled, almost too easy. If they feel hard, Saturday's first kilometre is slower, not faster.",
+          tip: "Skip the race-pace minutes and just walk if the knee twinges or the quads and hamstrings are still sore. Foam roll after.",
+          steps: [{ t: "Warm-up walk", d: "3 min brisk walk" }, { t: "Run-walk", d: "5 × (2 min easy + 1 min walk), heart rate 118–137", pk: "z2" }, { t: "Race pace", s: "3 × 1 min race pace", d: "3 × (1 min at 7:55–8:05 /km + 1 min walk)", pk: "race" }, { t: "Cool-down", d: "5 min walk" }],
+          desc: "Pace rehearsal after the short rehab and mobility blocks: 5 × 2 min easy / 1 min walk, 3 × 1 min at race pace with a minute's walk, 5 min walk.",
+          links: [["Race pace explained", "5k race pace how it should feel", "thr"], ["Run-walk method", "run walk method beginners heart rate", "zone2"]],
+          phases: wedPhases },
+        race: { tag: "D-3", food: "Cut", foodS: "Cut", foodNote: "Normal cut. Carbs before and after the run.", water: "3 L", bed: BED, recovery: REC_RUN,
+          todo: [tick("pre", "Rehab + mobility before", "The short 15-minute version"), tick("run", "Run-walk + 3 × 1 min race pace", "≈ 3 km"), recT(), tick("food", "Cut as normal", "Carbs around the run"), waterT("3 L"), sleepT(BED)] } },
+
+      "2026-12-10": Object.assign({}, L.SA, { kind: ["Race week", "D-2"], lines: ["Upper light", "shoulder + arm"], short: "Upper light: shoulder + arm",
+        lifts: light(L.SA.lifts), blocks: recDay(),
+        sub: "Shoulder + arm at 70 %: one set fewer per lift, nothing to failure, no legs. Then twenty minutes of easy walking and ten minutes of foam rolling and stretching.",
+        line: "Two days out. If you slept badly or the legs feel heavy, skip the lifts; the walk, the roller and the sleep are what count.",
+        rule: "At 70 %: one set fewer, nothing to failure, no legs. Then the walk and the roller.",
+        race: { tag: "D-2", food: "Cut, last day", foodS: "Cut ends", foodNote: "Last day of the deficit. From tomorrow, maintenance with the carbs up a little.", water: "3 L", bed: BED, recovery: REC_DAY,
+          todo: [tick("gym", "Upper light, one set fewer", "Skip it if the legs feel heavy"), walkT(), recT(), tick("food", "Cut, last day", "Maintenance from tomorrow"), waterT("3 L"), sleepT(BED, "One of the two nights that matter most")] } }),
+
+      "2026-12-11": { cat: "run", hero: "runhero", lines: ["Shake-out", "go / no-go"], kind: ["Race week", "D-1"], short: "Shake-out",
+        sub: "Morning: short rehab, 2 km very easy, four relaxed strides, a 5-minute walk. Then the go / no-go knee check, kit laid out, bib pinned, Garmin charged.",
+        line: "The day before. Nothing that makes you tired; everything that makes tomorrow simple.",
+        blocks: [Object.assign({}, REHAB), Object.assign({}, AFTER, { kick: "Ten minutes, easy, after the jog", intro: "Ten easy minutes after the jog: roll the quads and hamstrings lightly, then stretch. Nothing deep, nothing new. Feet up this evening." })],
+        run: { id: "rw5k-d1", kick: "Race week · D-1", name: "Shake-out", vk: "z2", card: "2 km + strides",
+          what: "Two kilometres very easy, about 8:00–8:30 per km, then four relaxed 20-second strides with a walk back, then 5 minutes of walking. If the legs feel heavy, a 20-minute walk does the same job.",
+          feel: "Lighter than easy, full sentences, nose breathing. The legs should feel better at the end than at the start.",
+          tip: "Go / no-go after: stairs pain-free, no swelling, single-leg mini squat fine, quads and hamstrings easing. All yes: race. Any no: run-walk it easy, or skip. Then kit, bib, Garmin to 100 %, dinner by 18:30, in bed by 20:30.",
+          steps: [{ t: "Easy", d: "2 km very easy, 8:00–8:30 /km", pk: "easy" }, { t: "Strides", s: "4 × 20 s strides", d: "4 × 20 s at about 85 %, walk back 50 s" }, { t: "Cool-down", d: "5 min walk" }],
+          desc: "Shake-out: 2 km very easy, 4 relaxed strides, 5 min walk. Same as the Garmin shakeout workout.",
+          links: [["Strides", "how to do running strides", "strides"], ["Day before a race", "what to do the day before a 5k race", "zone2"]],
+          phases: [{ n: "Easy, 2 km", km: 2, rpe: "RPE 2–3", pk: "easy", note: "Very easy, 8:00–8:30. Save your legs; the race is tomorrow." }]
+            .concat([1, 2, 3, 4].reduce((a, k) => a.concat(k < 4 ? [stride(k, 4), walkBack()] : [stride(k, 4)]), []))
+            .concat([{ n: "Cool-down walk", d: 300, rpe: "Walk", pk: null, note: "Walk it out, then the roller and the go / no-go check." }]) },
+        race: { tag: "D-1", food: "Maintenance, low fibre", foodS: "Low fibre", foodNote: "Maintenance calories, carbs up a little: rice, potatoes, white bread, oats, bananas, dates. White over brown, no big salads, legumes, spicy or fried food. Dinner by 18:30, familiar.", water: "3 L + electrolytes", bed: BED, recovery: "Light roll and stretch after the jog; feet up in the evening",
+          todo: [tick("run", "Shake-out: 2 km + 4 strides", "Or a 20 min walk"), tick("gonogo", "Go / no-go knee check", "Stairs, swelling, 1-leg mini squat, tightness easing"), tick("kit", "Kit out, bib pinned, Garmin 100 %", "Race shoes you have run in, nothing new"), tick("food", "Maintenance, low fibre, dinner by 18:30", "Nothing new"), tick("water", "3 L water + electrolytes", "Urine pale by the evening"), sleepT(BED, "Sleeping badly tonight is normal and costs nothing")] } },
+
+      "2026-12-12": { cat: "power", lines: ["Race", "day"], kind: ["5K", "race"], short: "Race day 5K",
+        sub: "The 5K. Settle for one, hold for three, lift only if the knee is quiet. Strong finish, no sprint, knee quiet tomorrow.",
+        line: "Nothing you do today can make you faster. Breakfast, warm-up, start slow, and let everyone go.",
+        blocks: [{ id: "racewu", title: "Race warm-up", kick: "At 06:30, done 10 min before the start", mins: 15, cat: "lower",
+          intro: "Fifteen minutes, starting at 06:30. Walk, easy jog, two glute exercises to switch the knee on, two strides. In the corral ten minutes before the gun.",
+          items: [
+            { id: "wu-walk", name: "Walk", rx: "5 min", how: "Brisk walk away from the start and back. Shake the arms out, breathe.", q: "race day warm up routine 5k" },
+            { id: "wu-jog", name: "Easy jog", rx: "5 min", how: "Lighter than easy. Short quick steps, land under the hips. Nothing on the clock.", q: "easy jog warm up before race" }
+          ].concat(pick("rehab", ["slgb", "monster"]).map(it => Object.assign({}, it, { rx: "10 each" }))).concat([
+            { id: "wu-strides", name: "Strides", rx: "2 × 20 s", how: "Build 5 s, fast and relaxed 10 s, ease off 5 s. Walk back. Then to the corral.", q: "how to do running strides" }
+          ]) }, Object.assign({}, AFTER, { kick: "After the walk, before you leave", intro: "After the ten-minute walk, roll and stretch quads and hamstrings before you sit in the car. Eat within the hour. Ice the knee ten minutes this evening." })],
+        run: { id: "race5k", kick: "Race day", name: "5K race", vk: "z2", card: "5 km",
+          what: "Kilometre 1 settle at 8:10–8:20, slower than feels right. Kilometres 2 to 4 hold 7:55–8:05, short sentences, water at the station. Kilometre 4 to 4.5 lift to 7:45–7:55 only if the knee is quiet. The last 500 m strong and tall, no all-out sprint. About 40 minutes.",
+          feel: "Walk breaks are allowed and smart: 30 s at the water station, or whenever the breathing goes ragged.",
+          tip: "Knee: shorter, quicker steps, land under the hips, flat middle of the road, no sprint finish. Sharp pain, locking or giving way: stop and walk to the next marshal.",
+          steps: [{ t: "Km 1", d: "settle, 8:10–8:20", pk: "ez" }, { t: "Km 2–4", d: "hold 7:55–8:05, short sentences", pk: "race" }, { t: "Km 4–4.5", d: "lift to 7:45–7:55 only if the knee is quiet", pk: "race" }, { t: "Last 500 m", d: "strong and tall, no all-out sprint", pk: "race" }],
+          desc: "The 5K. Start the Garmin Run activity or the RACE - 5K workout on the line. This player gives the cues by estimated time; the watch has the real distance.",
+          links: [["Pacing a 5K", "how to pace a 5k race beginner", "thr"], ["Run-walk method", "run walk method 5k beginners", "zone2"]],
+          phases: [
+            { n: "Km 1, settle", km: 1, rpe: "RPE 4", pk: "ez", note: "8:10–8:20 per km, slower than feels right. Let them all go." },
+            { n: "Km 2 to 4, hold", km: 3, rpe: "RPE 5–6", pk: "race", note: "7:55–8:05 per km. Short sentences, shoulders loose. Water: 2–3 sips, walk the station if easier." },
+            { n: "Km 4 to 4.5, lift", km: 0.5, rpe: "RPE 7", pk: "race", hard: true, note: "7:45–7:55 only if the knee is quiet. Otherwise hold." },
+            { n: "Last 500 m", km: 0.5, rpe: "RPE 7–8", pk: "race", hard: true, note: "Tall, quick feet, arms driving. Strong, no all-out sprint." },
+            { n: "Cool-down walk", d: 600, rpe: "Walk", pk: null, note: "Walk 10 minutes. Carbs and protein within the hour. Ice the knee 10 minutes this evening." }
+          ] },
+        race: { tag: "Race", race: true, food: "Race breakfast, then maintenance", foodS: "Race day", foodNote: "Breakfast 2.5 hours before: 60–80 g carbs, oats or white toast, banana, honey or 3 dates, 400–500 ml water; coffee only if you always run with it. Nothing during a 5K. After: carbs and 40 g protein within the hour.", water: "3 L", bed: BED, recovery: "10 min walk, roll and stretch, eat within the hour; 20 min walk in the afternoon; ice the knee 10 min in the evening",
+          timeline: [["04:30", "Up. Breakfast: oats or white toast, banana, honey or 3 dates, 400–500 ml water."], ["04:50", "Fajr."], ["05:30", "Bathroom, kit on, bib pinned, Garmin charged on the left wrist."], ["05:50", "Leave. Arrive by 06:15, bathroom early, the queues get long."], ["06:30", "Warm-up: walk 5, jog 5, bridges, band walks, 2 strides."], ["06:50", "Into the corral. Garmin on Run or the RACE - 5K workout, GPS locked."], ["07:00", "Start. Km 1 at 8:10–8:20, let everyone go."], ["≈ 07:40", "Finish. Walk 10 min, water, then roll and stretch."], ["08:30", "Carbs and protein within the hour. Rest the day; 20 min walk in the afternoon."]],
+          shift: "The start time is assumed to be 07:00. If yours is different, move every row by the same amount except Fajr.",
+          todo: [tick("bf", "Breakfast 2.5 h before: 60–80 g carbs", "Oats or toast, banana, honey or dates, 400–500 ml water"), tick("pre", "Warm-up at 06:30", "Walk, jog, bridges, band walks, 2 strides"), tick("run", "The 5K", "Settle, hold, lift only if the knee is quiet"), tick("rec", "Recovery: walk, roll, stretch", "Ice the knee 10 min this evening"), tick("food", "Carbs + protein within the hour", "Then maintenance today"), sleepT(BED)] } }
+    }
+  };
+})();
+</script>
+
 <script>
 
 (function () {
@@ -1605,7 +1543,7 @@ const PLAN = (function () {
     const stats = [];
     if (d.race) {
       const r = d.race;
-      if (r.race) stats.push([rs.km + " km", "race"], [RACE.start, "start"], ["75–85", "goal"]);
+      if (r.race) stats.push([rs.km + " km", "race"], [RACE.start, "start"], [RACE.goal || "", "goal"]);
       else {
         if (rs) stats.push([rs.km + " km", "run"]);
         if (d.lifts) stats.push([d.lifts.length, "lifts"], [setsOf(d), "sets"]);
@@ -1665,13 +1603,13 @@ const PLAN = (function () {
     return act ? '<button type="button" class="sechd" ' + act + '>' + inner + I.chev + '</button>' : '<div class="sechd">' + inner + (right || "") + '</div>';
   }
   function upNext(i) {
-    if (D(i).race && D(i).race.race) return '<div class="upnext" data-cat="rest"><span class="d">Sun</span><span class="tx"><b>Rest' + SEP + 'Mon too</b><span>No running Sunday and Monday. 3 km easy on Tuesday, then the normal week.</span></span></div>';
+    if (D(i).race && D(i).race.race) return '<div class="upnext" data-cat="rest"><span class="d">Sun</span><span class="tx"><b>' + esc(RACE.after || "Rest") + '</b><span>' + esc(RACE.afterNote || "") + '</span></span></div>';
     const ni = nextTraining(i), nd = D(ni);
     return '<button type="button" class="upnext" data-act="open" data-d="' + ni + '" data-cat="' + nd.cat + '"><span class="d">' + SHORT[(ni) % 7] + '</span><span class="tx"><b>' + esc(nd.lines.join(SEP)) + '</b><span>' + esc(daySummary(nd)) + '</span></span>' + I.chev + '</button>';
   }
   function raceLine(i) {
     const d = D(i), pr = raceProg(i), n = raceIn() - (i - TODAY);
-    return (d.race.race ? "Race day" : n === 1 ? "Race tomorrow" : "Race in " + n + " days") + SEP + pr.done + " of " + pr.total + " ticked" + SEP + (d.race.race ? "breakfast 2 h before" : d.race.food.toLowerCase());
+    return (d.race.race ? "Race day" : n === 1 ? "Race tomorrow" : "Race in " + n + " days") + SEP + pr.done + " of " + pr.total + " ticked" + SEP + (d.race.race ? (RACE.bfNote || "breakfast before the start") : d.race.food.toLowerCase());
   }
   function weekSummary() {
     if (D(TODAY).race) return raceLine(TODAY);
