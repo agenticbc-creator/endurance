@@ -1291,6 +1291,15 @@ const RACE = (function () {
     Object.assign({}, cbl("tva"), { group: "Core" })
   ];
   const LEGS_B = LEGS_A.filter(e => e.id !== "goblet").map(e => Object.assign({}, e, { group: e.group === "Core" ? "Core" : "Legs B, light", sets: 2 }));
+  const DEADBUG = { id: "deadbug", name: "Dead bug", sets: 2, reps: "8/side", rest: 60, tempo: "Slow", target: "Deep abs", eq: ["Bodyweight"], group: "Core",
+    how: "On your back, arms up, knees over hips. Lower the opposite arm and leg slowly, back flat on the floor. 8 each side.",
+    desc: "Dead bug (Garmin: Dead Bug). Trunk control without load on the legs.", cues: ["Lower back pressed into the floor.", "Breathe out as the limbs go down.", "Slow, no swinging."], alt: "TVA crunch." };
+  const LEGS_C = [
+    Object.assign({}, cbl("leg-curl"), { group: "Legs C, primer", sets: 2, reps: "10", rest: 60, how: "Light weight, smooth reps. RIR 4.", desc: "Light seated leg curl (Garmin: Leg Curl). Wakes the hamstrings up, nothing more." }),
+    Object.assign({}, cbl("calf"), { group: "Legs C, primer", sets: 2, rest: 60, how: "Bodyweight. Up on the toes, slow down.", desc: "Bodyweight calf raise (Garmin: Standing Calf Raise)." }),
+    Object.assign({}, cbl("hip-thrust"), { group: "Legs C, primer", sets: 2, reps: "10", rest: 60, how: "Bodyweight or an empty bar. Squeeze 1 s at the top.", desc: "Light hip thrust (Garmin: Barbell Hip Thrust). Switches the glutes on for tomorrow." }),
+    DEADBUG
+  ];
   const LEGRULE = "Readiness under 40 or HRV still low that morning: skip the legs, upper only. Stop any set that hurts the knee.";
 
   /* Thursday: Zone 2 run-walk with three one-minute tastes of the new race pace */
@@ -1310,11 +1319,11 @@ const RACE = (function () {
     name: "KU RUN 4 5K", dist: "5K", date: "2026-12-19", from: "2026-12-14", start: "08:00", place: "Al-Dana Hall", goal: "≈ 36:40",
     after: "Upper only, then easy", afterNote: "Sunday: upper only plus a 20 min walk. The three-legs-a-week block starts after this race.", bfNote: "breakfast 2.5 h before",
     overview: {
-      rule: "Legs twice (Tuesday moderate, Wednesday light), one run on Thursday, light upper on Friday. No legs in the last 48 hours.",
+      rule: "Three leg days: Tuesday moderate, Wednesday light, Friday a 15-minute primer. One run on Thursday. No heavy legs in the last 72 hours.",
       lede: "Last Saturday you ran 36:44: first mile at 7:07, then 7:33 and 7:37. Too fast early, then a fade. This race is about even pacing: settle for one, hold for three, lift only at the end. Monday's HRV was low and sleep short, so the week starts with recovery and the leg days only go ahead if the morning numbers allow it.",
       pacing: [["7:25–7:35", "Km 1, settle", "Slower than last week's start. Let the crowd go."], ["7:15–7:25", "Km 2–4, hold", "Short sentences, shoulders loose. Water every km: 2–3 sips, walk the station if easier."], ["7:05–7:15", "Km 4–4.5, lift", "Only if the knee is quiet. Otherwise hold."], ["By feel", "Last 500 m", "Tall, quick feet, arms driving. Strong, no all-out sprint."]],
       race: [["Walk breaks", "Allowed and smart: at a water station, or whenever the breathing goes ragged."], ["Knee", "Short quick steps, land under the hips. Sharp pain, locking or giving way: stop and walk to the next marshal."], ["Go / no-go", "Friday: stairs pain-free, no swelling, single-leg mini squat fine, legs not sore from the gym. All yes: race. Any no: run-walk it easy, or skip."]],
-      rules: [["Evenings", "Phone away at 19:00, in bed by 21:00, no caffeine after 14:00."], ["Tight legs", "Foam roll and stretch quads and hamstrings 10 minutes every day."], ["Avoid", "Legs after Wednesday, new shoes or kit, new food, sauna, painkillers before the race unless your doctor said so."], ["Water", "3 L a day, electrolytes on Friday."]],
+      rules: [["Evenings", "Phone away at 19:00, in bed by 21:00, no caffeine after 14:00."], ["Tight legs", "Foam roll and stretch quads and hamstrings 10 minutes every day."], ["Avoid", "Squats or RDLs after Tuesday and Wednesday, new shoes or kit, new food, sauna, painkillers before the race unless your doctor said so."], ["Water", "3 L a day, electrolytes on Friday."]],
       caveat: "A coach's judgement for a heavy runner 11 months after ACL and meniscus surgery, not medical advice. If your physio or surgeon said anything different, their word wins."
     },
     days: {
@@ -1357,13 +1366,13 @@ const RACE = (function () {
         race: { tag: "D-2", food: "Maintenance", foodS: "Maintenance", foodNote: "Maintenance: carbs before and after the run.", water: "3 L", bed: BED, recovery: REC_RUN,
           todo: [tick("pre", "Rehab + mobility before", "The short 15-minute version"), tick("run", "Run-walk + 3 × 1 min race pace", "≈ 3 km · Garmin: Pre-race: Run-Walk + 3 x 1 min race pace"), recT(), tick("bib", BIB, "If not collected yet"), waterT("3 L"), sleepT(BED, "One of the two nights that matter most")] } },
 
-      "2026-12-18": Object.assign({}, L.SA, { kind: ["Race week", "D-1"], lines: ["Upper light", "shoulder + arm"], short: "Upper light + go / no-go",
-        lifts: light(L.SA.lifts), blocks: [Object.assign({}, REHAB), Object.assign({}, WALK), Object.assign({}, AFTER, { kick: "Ten minutes, easy", intro: "Ten easy minutes: roll the quads and hamstrings lightly, then stretch. Nothing deep, nothing new. Feet up this evening." })],
-        sub: "Short rehab, shoulder + arm at 70 % (one set fewer, no legs), a 20-minute walk. Then the go / no-go knee check, kit out, bib pinned, Garmin charged.",
+      "2026-12-18": Object.assign({}, L.SA, { kind: ["Race week", "D-1"], lines: ["Upper light", "+ leg primer"], short: "Upper light + leg primer",
+        lifts: light(L.SA.lifts).concat(LEGS_C), blocks: [Object.assign({}, REHAB), Object.assign({}, WALK), Object.assign({}, AFTER, { kick: "Ten minutes, easy", intro: "Ten easy minutes: roll the quads and hamstrings lightly, then stretch. Nothing deep, nothing new. Feet up this evening." })],
+        sub: "Short rehab, shoulder + arm at 70 % (one set fewer), a 15-minute leg primer (2 light sets, no squats or RDLs), a 20-minute walk. Then the go / no-go knee check, kit out, bib pinned, Garmin charged.",
         line: "The day before. Nothing that makes you tired; everything that makes tomorrow simple.",
-        rule: "At 70 %: one set fewer, nothing to failure, no legs. Skip the lifts if the legs are still sore; the walk and the sleep matter more.",
+        rule: "Upper at 70 %, one set fewer. Leg primer: 2 light sets, 1 min rest, no squats or RDLs, nothing to failure. Legs still sore from Wednesday: skip the primer.",
         race: { tag: "D-1", food: "Maintenance, low fibre", foodS: "Low fibre", foodNote: "Maintenance calories, carbs up a little: rice, potatoes, white bread, oats, bananas, dates. White over brown, no big salads, legumes, spicy or fried food. Dinner by 18:30, familiar.", water: "3 L + electrolytes", bed: BED, recovery: "Light roll and stretch; feet up in the evening",
-          todo: [tick("gym", "Upper light, one set fewer", "Garmin: C5 Shoulder + Arm LIGHT (race week)"), walkT(), tick("gonogo", "Go / no-go knee check", "Stairs, swelling, 1-leg mini squat, legs not sore"), tick("kit", "Bib collected, kit out, Garmin 100 %", "Last pickup day. Race shoes you have run in"), tick("food", "Maintenance, low fibre, dinner by 18:30", "Nothing new"), sleepT(BED, "Sleeping badly tonight is normal and costs nothing")] } }),
+          todo: [tick("gym", "Upper light + leg primer", "Garmin: C5 Shoulder + Arm LIGHT and Legs C - primer"), walkT(), tick("gonogo", "Go / no-go knee check", "Stairs, swelling, 1-leg mini squat, legs not sore"), tick("kit", "Bib collected, kit out, Garmin 100 %", "Last pickup day. Race shoes you have run in"), tick("food", "Maintenance, low fibre, dinner by 18:30", "Nothing new"), sleepT(BED, "Sleeping badly tonight is normal and costs nothing")] } }),
 
       "2026-12-19": { cat: "power", lines: ["Race", "day"], kind: ["5K", "race"], short: "KU RUN 4 5K",
         sub: "KU RUN 4. Settle for one, hold for three, lift only if the knee is quiet. Even pacing beats last week's fast start.",
