@@ -1228,14 +1228,97 @@ const PLAN = (function () {
     sub: "The day after the race: the coach's Day 1, upper only. Then a 20-minute easy walk and the foam roller.",
     line: "Easy day. If the knee is warm or sore, skip the gym and just walk." });
 
+  /* ===== From 20 December: the left quad is sore after three races in 22 days (10K 28 Nov, 5K 12 Dec, 5K 19 Dec).
+     Week 1 (20–26 Dec): no running. Coach's C5 upper days + three quad-safe leg sessions (Garmin: Legs Q - quad-safe (no runs)),
+     knee rehab every day (no hops), walks. Saturday 26: the return-to-run check.
+     Week 2 (27 Dec–2 Jan): three Zone 2 run-walks + C5 + legs, only if the check passes; it goes on Garmin after the check.
+     Target: Al Kout Run 5K, Saturday 9 January 2027, 08:00, Fahaheel. Its race week is built after the check. Garmin Connect is the master. */
+  const findLift = id => { for (const d of DAYS) for (const e of (d.lifts || [])) if (e.id === id) return e; return null; };
+  const cblL = id => CBL.lifts.find(e => e.id === id);
+  const mobIt = ids => ids.map(id => blk("mob").items.find(it => it.id === id)).filter(Boolean);
+  const QRULE = "Quad pain during a set: 3/10 at most and gone by the next morning. Sharp, pinpoint, or worse with every set: stop the legs for today.";
+  const GQ = "Legs Q, quad-safe";
+  const LEGS_Q = [
+    { id: "wall-sit", name: "Wall sit hold", sets: 4, reps: "40 s", rest: 180, tempo: "Hold 40 s", target: "Quads, no impact", eq: ["Wall"], group: GQ,
+      how: "Back flat on the wall, feet forward, slide down until the knees are at 70–90°. Hold 40 s. Quad pain 3/10 at most.",
+      desc: "Wall sit (Garmin: Body-weight Wall Squat, 40 s). Holding still loads the sore quad without stretching it under weight. Four holds of 40 seconds.",
+      cues: ["Back and head flat on the wall.", "Knees over the ankles, not past the toes.", "Go shallower if the quad complains."], alt: "Spanish squat with a band, same 40 s hold.",
+      knee: "Shallower angle if the knee or the quad complains. Never above 3/10." },
+    Object.assign({}, findLift("rdl"), { group: GQ, sets: 3, reps: "8", rest: 180, tempo: "Down 3 s, up 1 s", how: "Soft knees, hinge back, bar or dumbbells down the thighs, 3 s down. RIR 3.",
+      desc: "Romanian deadlift with a bar or dumbbells (Garmin: Romanian Deadlift). The hamstrings and glutes take the work the quad can't this week." }),
+    Object.assign({}, cblL("leg-curl"), { group: GQ }),
+    Object.assign({}, cblL("calf"), { group: GQ }),
+    Object.assign({}, cblL("hip-thrust"), { group: GQ }),
+    Object.assign({}, cblL("tva"), { group: "Core" })
+  ];
+  const REHABQ = Object.assign({}, REHAB, { kick: "Every day this week", intro: "The same knee rehab as on Garmin. While the left quad is sore, skip the pogo and lateral hops. Nothing here should hurt." });
+  const ROLLQ = { id: "recov", title: "Recovery", kick: "Ten minutes, after", mins: 10, cat: "rest", after: true,
+    intro: "Roll gently around the sore spot, never hard on it, then hold the stretches and breathe. Ice the left quad for ten minutes in the evening if it aches.",
+    items: [{ id: "roll-quad", name: "Foam roll quads, gently", rx: "60 s each leg", how: "Face down, slow passes from hip to just above the knee. On the left leg stay light and roll around the sore spot, not on it.", q: "foam roll quads how to" },
+      { id: "roll-ham", name: "Foam roll hamstrings", rx: "90 s each leg", how: "Sit on the roller, slow passes from under the glutes to just above the back of the knee.", q: "foam roll hamstrings how to" }].concat(mobIt(["quad-st", "ham-st", "hipflex", "calf-st"])) };
+  const W20 = Object.assign({}, WALK20, { kick: "20 min easy, after the gym", intro: "Twenty minutes of easy walking on flat ground, then roll and stretch. Same as the Garmin walk." });
+  const W35 = Object.assign({}, WALK, { kick: "35 min easy, flat ground" });
+  const CHECK = { id: "rtr", title: "Return-to-run check", kick: "Saturday morning", mins: 15, cat: "lower",
+    intro: "Five yes/no tests on the left leg. All yes: run-walks start Sunday. Any no: another week without running, and see a physio.",
+    items: [
+      { id: "rtr-48", name: "48 h pain-free", rx: "Yes / no", how: "Walking, stairs and getting up from a chair have not hurt the quad since Thursday.", q: "return to running after quad strain criteria" },
+      { id: "rtr-press", name: "Press test", rx: "Yes / no", how: "Press along the front of the thigh. A sore muscle is fine. Sharp pain on the bone, or a deep ache at night: no running until a doctor has checked it.", q: "femoral stress fracture symptoms runners" },
+      { id: "rtr-sls", name: "Single-leg squat, left", rx: "10 reps", how: "Slowly, down to chair height. Pain 2/10 at most, knee over the toes.", q: "single leg squat test" },
+      { id: "rtr-hop", name: "Single-leg hops, left", rx: "10 hops", how: "Small hops in place on the left leg. No pain, no limp afterwards.", q: "single leg hop test return to running" },
+      { id: "rtr-jog", name: "Walk, then 4 × 1 min jog", rx: "≈ 15 min", how: "10 min brisk walk, then 4 × (1 min easy jog + 1 min walk) inside the 35-minute walk. Pain 2/10 at most, and none the next morning.", q: "walk jog return to running program" }
+    ] };
+  const W2 = "Only if Saturday's check passed; it goes on Garmin after the check. ";
+  const lq = (base, lines, short, sub, blocks) => Object.assign({}, base, { kind: ["No-run week", "legs Q"], lines, short, sub, rule: QRULE,
+    line: "Upper as the coach wrote it. Legs: hamstrings, glutes and calves work, the quad only holds still.",
+    lifts: base.lifts.filter(e => e.group !== "Legs, knee-light" && e.group !== "Core").concat(LEGS_Q), blocks });
+  const up = (base, sub, blocks) => Object.assign({}, base, { kind: ["No-run week", "upper"], sub, blocks,
+    line: "Upper body only. Walk afterwards to keep the legs moving without load." });
+  const w2 = (d, extra) => Object.assign({}, d, { sub: W2 + d.sub }, extra || {});
+
+  const OFF20 = { cat: "rest", rec: { rule: "Day off. Sleep, eat at maintenance and let the quad settle. Walk only if you feel like it." },
+    lines: ["Day off", "after KU RUN"], kind: ["Day", "off"], short: "Day off",
+    sub: "The day after KU RUN 4. Nothing planned: sleep, food, water. A 20-minute walk and a gentle roll only if you feel like it.",
+    line: "Three races in 22 days. The quad is asking for a week off running, and it gets one.",
+    blocks: [Object.assign({}, W20, { kick: "Optional, 20 min easy", intro: "Only if you feel like it: twenty easy minutes on flat ground. Stop if the quad hurts." }), ROLLQ] };
+  const LEGSDAY = { cat: "lower", hero: "rdl", lines: ["Legs Q", "quad-safe"], kind: ["No-run week", "legs"], short: "Legs Q + 35 min walk",
+    sub: "Knee rehab without hops, the quad-safe leg session (wall sits, RDL, leg curl, calf, hip thrust, core), then a 35-minute walk.",
+    line: "Third leg session of the week. Same weights as Wednesday if the quad was quiet the next morning.",
+    warmup: WU_LIFT, rule: QRULE, lifts: LEGS_Q, blocks: [REHABQ, W35, ROLLQ] };
+  const CHECK26 = { cat: "rest", rec: { rule: "Check day: rehab, the five tests, a 35-minute walk with four 1-minute jogs. All yes: Sunday's run-walk goes ahead." },
+    lines: ["Check day", "return to run?"], kind: ["Check", "day"], short: "Return-to-run check + walk",
+    sub: "Knee rehab, then the return-to-run check: 48 h pain-free, press test, single-leg squat, single-leg hops, and four 1-minute jogs inside the walk. Send me the answers.",
+    line: "Pass all five and run-walks start tomorrow. Fail one and we give it another week, and you see a physio.",
+    blocks: [REHABQ, CHECK, W35] };
+
   return {
     lib: { DAY1, DAY3, CBL, SA, REHAB, MOB, WALK, rw },
     from: "2026-12-06",
     days: {
       /* 8–12 December is race week: see RACE below */
       "2026-12-06": DAY1, "2026-12-07": rw("rw3k", 3, 7, true),
-      "2026-12-13": SUN13
+      "2026-12-13": SUN13,
       /* 14–19 December is the KU RUN 4 race week: see RACE below */
+      /* Week 1, no running (Garmin: Knee Rehab daily, Legs Q Mon/Wed/Fri, C5 Day 1, Day 3, Chest + Back, Shoulder + Arm, walks) */
+      "2026-12-20": OFF20,
+      "2026-12-21": lq(DAY1, ["Day 1 + legs Q", "chest, biceps, quad-safe legs"], "C5 Day 1 + Legs Q",
+        "Knee rehab without hops, the coach's Day 1, then Legs Q: wall sits, RDL, leg curl, calf raise, hip thrust. Legs at three reps in reserve.", [REHABQ, ROLLQ]),
+      "2026-12-22": up(DAY3, "Knee rehab without hops, the coach's Day 3, then a 20-minute walk and the roller.", [REHABQ, W20, ROLLQ]),
+      "2026-12-23": lq(CBL, ["Chest + back", "+ legs Q"], "Chest + back + Legs Q",
+        "Knee rehab, chest and back as the coach wrote it, then Legs Q. Hack squat stays out until the quad is pain-free.", [REHABQ, ROLLQ]),
+      "2026-12-24": up(SA, "Knee rehab without hops, shoulder + arm, then a 20-minute walk and the roller.", [REHABQ, W20, ROLLQ]),
+      "2026-12-25": LEGSDAY,
+      "2026-12-26": CHECK26,
+      /* Week 2, provisional: three run-walks, C5, legs. On Garmin only after the check. */
+      "2026-12-27": w2(rw("rw3k", 3, 7, true), { kind: ["Week 2", "run 1 of 3"] }),
+      "2026-12-28": w2(lq(DAY1, ["Day 1 + legs Q", "chest, biceps, legs"], "C5 Day 1 + Legs Q",
+        "The coach's Day 1, then Legs Q. If Sunday's run left the quad quiet, the wall sits can go to 45 s.", [ROLLQ]), { kind: ["Week 2", "legs"] }),
+      "2026-12-29": w2(rw("rw4k", 4, 10), { kind: ["Week 2", "run 2 of 3"] }),
+      "2026-12-30": w2(lq(DAY3, ["Day 3 + legs Q", "lats, triceps, legs"], "C5 Day 3 + Legs Q",
+        "The coach's Day 3, then Legs Q.", [ROLLQ]), { kind: ["Week 2", "legs"] }),
+      "2026-12-31": w2(rw("rw4k-b", 4, 10), { kind: ["Week 2", "run 3 of 3"] }),
+      "2027-01-01": w2(Object.assign({}, CBL, { blocks: [ROLLQ] }), { kind: ["Week 2", "light legs"] }),
+      "2027-01-02": w2(up(SA, "Shoulder + arm, then a 20-minute walk and the roller.", [W20, ROLLQ]), { kind: ["Week 2", "upper"] })
+      /* 3–9 January: Al Kout Run 5K race week, built after the check */
     }
   };
 })();
