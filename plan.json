@@ -1,0 +1,268 @@
+{
+ "updated": "2026-12-22",
+ "race": {
+  "name": "Al Kout Run 5K",
+  "short": "Al Kout 5K",
+  "date": "2027-01-09",
+  "start": "08:00",
+  "place": "Fahaheel",
+  "phases": [
+   {
+    "name": "Rest",
+    "from": "2026-12-20",
+    "to": "2026-12-26"
+   },
+   {
+    "name": "Run-walk",
+    "from": "2026-12-27",
+    "to": "2027-01-02"
+   },
+   {
+    "name": "Race week",
+    "from": "2027-01-03",
+    "to": "2027-01-09"
+   }
+  ]
+ },
+ "days": {
+  "2026-12-13": {
+   "name": "C5 Day 1",
+   "sub": "Chest + biceps",
+   "type": "upper",
+   "week": "Day after",
+   "parts": [
+    "Gym · 5 lifts",
+    "Walk 20 min"
+   ]
+  },
+  "2026-12-14": {
+   "name": "Recovery",
+   "sub": "Walk + roll",
+   "type": "rest",
+   "week": "Race week",
+   "parts": [
+    "Knee rehab 8 min",
+    "Walk 20 min",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-15": {
+   "name": "Day 3 + legs A",
+   "sub": "Lats, triceps, legs",
+   "type": "upper",
+   "week": "Race week",
+   "parts": [
+    "Gym · 11 lifts",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-16": {
+   "name": "Day 1 + legs B",
+   "sub": "Chest, biceps, light legs",
+   "type": "upper",
+   "week": "Race week",
+   "parts": [
+    "Knee rehab 8 min",
+    "Gym · 10 lifts",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-17": {
+   "name": "Pace",
+   "sub": "Rehearsal",
+   "type": "run",
+   "week": "Race week",
+   "parts": [
+    "Knee rehab 8 min",
+    "Mobility 7 min",
+    "≈ 3 km",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-18": {
+   "name": "Upper light",
+   "sub": "+ leg primer",
+   "type": "upper",
+   "week": "Race week",
+   "parts": [
+    "Knee rehab 8 min",
+    "Gym · 10 lifts",
+    "Walk 20 min",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-19": {
+   "name": "KU RUN 4 5K",
+   "sub": "Race",
+   "type": "power",
+   "week": "5K",
+   "parts": [
+    "Race warm-up 15 min",
+    "5 km",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-20": {
+   "name": "Day off",
+   "sub": "After KU RUN",
+   "type": "rest",
+   "week": "No-run week",
+   "parts": [
+    "Walk 20 min",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-21": {
+   "name": "Day 1 + legs Q",
+   "sub": "Chest, biceps, quad-safe legs",
+   "type": "upper",
+   "week": "No-run week",
+   "parts": [
+    "Knee rehab 9 min",
+    "Gym · 11 lifts",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-22": {
+   "name": "C5 Day 3",
+   "sub": "Lats + triceps",
+   "type": "upper",
+   "week": "No-run week",
+   "parts": [
+    "Knee rehab 9 min",
+    "Gym · 5 lifts",
+    "Walk 20 min",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-23": {
+   "name": "Chest + back + legs Q",
+   "sub": "Chest, back, quad-safe legs",
+   "type": "upper",
+   "week": "No-run week",
+   "parts": [
+    "Knee rehab 9 min",
+    "Gym · 10 lifts",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-24": {
+   "name": "Shoulder + arm",
+   "sub": "No legs",
+   "type": "upper",
+   "week": "No-run week",
+   "parts": [
+    "Knee rehab 9 min",
+    "Gym · 6 lifts",
+    "Walk 20 min",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-25": {
+   "name": "Legs Q",
+   "sub": "Quad-safe",
+   "type": "lower",
+   "week": "No-run week",
+   "parts": [
+    "Knee rehab 9 min",
+    "Gym · 6 lifts",
+    "Walk 35 min",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-26": {
+   "name": "Check day",
+   "sub": "Return to run?",
+   "type": "rest",
+   "week": "No-run week",
+   "parts": [
+    "Knee rehab 9 min",
+    "Return-to-run check 15 min",
+    "Walk 35 min"
+   ]
+  },
+  "2026-12-27": {
+   "name": "Run-walk",
+   "sub": "3 km Zone 2",
+   "type": "run",
+   "week": "Week 2 · run-walk",
+   "parts": [
+    "Knee rehab 9 min",
+    "Mobility 6 min",
+    "3 km Z2"
+   ]
+  },
+  "2026-12-28": {
+   "name": "Day 1 + legs Q",
+   "sub": "Chest, biceps, legs",
+   "type": "upper",
+   "week": "Week 2 · run-walk",
+   "parts": [
+    "Gym · 11 lifts",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-29": {
+   "name": "Run-walk",
+   "sub": "4 km Zone 2",
+   "type": "run",
+   "week": "Week 2 · run-walk",
+   "parts": [
+    "Knee rehab 9 min",
+    "Mobility 6 min",
+    "4 km Z2"
+   ]
+  },
+  "2026-12-30": {
+   "name": "Day 3 + legs Q",
+   "sub": "Lats, triceps, legs",
+   "type": "upper",
+   "week": "Week 2 · run-walk",
+   "parts": [
+    "Gym · 11 lifts",
+    "Recovery 10 min"
+   ]
+  },
+  "2026-12-31": {
+   "name": "Run-walk",
+   "sub": "4 km Zone 2",
+   "type": "run",
+   "week": "Week 2 · run-walk",
+   "parts": [
+    "Knee rehab 9 min",
+    "Mobility 6 min",
+    "4 km Z2"
+   ]
+  },
+  "2027-01-01": {
+   "name": "Chest + back",
+   "sub": "Knee-light legs",
+   "type": "upper",
+   "week": "Week 2 · run-walk",
+   "parts": [
+    "Gym · 8 lifts",
+    "Recovery 10 min"
+   ]
+  },
+  "2027-01-02": {
+   "name": "Shoulder + arm",
+   "sub": "No legs",
+   "type": "upper",
+   "week": "Week 2 · run-walk",
+   "parts": [
+    "Gym · 6 lifts",
+    "Walk 20 min",
+    "Recovery 10 min"
+   ]
+  },
+  "2027-01-09": {
+   "name": "Al Kout Run 5K",
+   "sub": "08:00 · Fahaheel",
+   "type": "power",
+   "week": "Race day",
+   "parts": [
+    "Start 08:00"
+   ]
+  }
+ }
+}
